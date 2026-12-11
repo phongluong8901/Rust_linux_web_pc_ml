@@ -1,0 +1,18 @@
+Phần 3: Tầng Threading, Channels & Lock-Free (Vắt kiệt CPU) — nơi bạn rời khỏi I/O mạng để đi thẳng xuống phần cứng CPU: nhân vật lý, cache line (64 bytes), memory ordering và bộ lập lịch đa luồng.
+
+Project 1: mini-rayon — Custom Work-Stealing Thread PoolTự xây dựng engine chia việc đa luồng nơi các worker rảnh tự đi "trộm" task từ hàng đợi của worker đang bận, đạt hiệu suất gần tương đương rayon.Khai thác: std::thread, crossbeam-deque (Injector, Worker, Stealer), Condvar + Mutex (ngủ tiết kiệm CPU khi rảnh), Arc, AtomicBool.Lộ trình 4 bước:Fixed Thread Pool cơ bản: Tạo $N$ OS thread dùng chung 1 hàng đợi toàn cục, đóng gói FnOnce() + Send + 'static và cơ chế Drop tắt pool sạch sẽ.Work-Stealing thực thụ: Mỗi worker có Local Queue (LIFO để tận dụng L1/L2 cache); khi rảnh sẽ tìm việc theo thứ tự: Local $\rightarrow$ Global Injector $\rightarrow$ trộm (steal) từ worker khác.Parking / Unparking với Condvar: Cho thread ngủ hẳn khi hết việc (CPU về 0%) thay vì spin-loop đốt 100% CPU, đánh thức tức thì khi có job mới.Parallel Map (par_iter mini) & Benchmark: Xây hàm chia mảng lớn tính toán song song (vd: tìm số nguyên tố / băm blake3 song song) và so sánh tốc độ 1 luồng vs đa luồng.
+
+Project 2: bolt-ring — Lock-Free Ring Buffer / Event Bus (Kiểu LMAX Disruptor)Xây dựng hàng đợi vòng (Ring Buffer) chịu tải hàng chục triệu sự kiện/giây giữa các luồng mà không dùng bất kỳ Mutex nào.Khai thác: std::sync::atomic (Acquire / Release / Relaxed), UnsafeCell, MaybeUninit, #[repr(align(64))] (chống False Sharing trên cache line 64 bytes).Lộ trình 4 bước:SPSC Lock-Free Ring Buffer: Tự viết bộ đệm vòng 1 Producer – 1 Consumer kích thước lũy thừa của 2 (dùng phép & (cap - 1) thay cho phép chia lấy dư % chậm).Tối ưu Cache Line (CachePadded): Tách head và tail ra 2 cache line 64-byte riêng biệt, benchmark so sánh trực tiếp tốc độ trước và sau khi chống False Sharing.Batching & Spin-Yield Backoff: Cho phép Producer đẩy/Consumer kéo theo lô (batch) và áp dụng chiến lược spin_loop() $\rightarrow$ yield_now() để giảm độ trễ xuống mức nano giây.MPMC / Multi-Consumer Event Bus: Nâng cấp cho nhiều Consumer đọc song song cùng một luồng sự kiện (kiểu LMAX Disruptor) và benchmark thông lượng (triệu ops/sec).
+
+Project 3: forge-queue — Distributed Task Queue (Mini Celery / Sidekiq)Hệ thống điều phối job chịu tải cao có cơ chế bảo vệ RAM (Backpressure), tự động thử lại khi lỗi và kho lưu job chết (Dead-Letter Queue).Khai thác: tokio::sync::mpsc (Bounded channel), tokio::sync::Semaphore, tokio::select!, CancellationToken / Graceful Shutdown.Lộ trình 4 bước:Bounded Queue & Backpressure: Thiết kế hàng đợi giới hạn dung lượng (vd: 1000 job); khi Producer bắn quá nhanh, hệ thống tự hãm tốc độ hoặc trả lỗi QueueFull chống tràn RAM.Worker Pool & Giới hạn đồng thời (Semaphore): Phân loại job theo độ ưu tiên (High/Normal), kiểm soát số job nặng chạy song song và đặt Timeout cho từng job.Retry Exponential Backoff & Dead-Letter Queue (DLQ): Job lỗi tự động ngủ $1s \rightarrow 2s \rightarrow 4s$ rồi chạy lại; quá số lần thử sẽ đẩy vào DLQ (lưu ra file JSONL) để tra cứu/replay sau.Graceful Shutdown & Live Metrics: Bấm Ctrl+C thì ngừng nhận job mới, chờ các job đang chạy dở hoàn tất rồi mới thoát, kèm bảng thống kê throughput/retry/DLQ thời gian thực.
+
+# ---
+cargo new mini-rayon
+cd mini-rayon
+
+cargo new bolt-ring
+cd bolt-ring
+
+cargo new forge-queue
+cd forge-queue
+cargo add tokio --features full

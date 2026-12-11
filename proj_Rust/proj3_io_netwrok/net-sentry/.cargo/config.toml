@@ -1,0 +1,2 @@
+﻿[target.x86_64-pc-windows-gnu]
+rustflags = ["-L", "native=C:\\Windows\\System32\\Npcap", "-L", "native=C:\\npcap-sdk\\Lib\\x64"]

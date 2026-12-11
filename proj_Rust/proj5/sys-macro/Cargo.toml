@@ -1,0 +1,18 @@
+[package]
+name = "sys-macro"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+arboard = "3.7.0"
+enigo = "0.6.1"
+rdev = "0.5.3"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+
+[profile.release]
+opt-level = "z"     # Tối ưu kích thước binary nhỏ nhất
+lto = true          # Link-Time Optimization xóa code thừa xuyên crate
+codegen-units = 1   # Tối ưu sâu hơn trên 1 đơn vị biên dịch
+strip = true        # Xóa debug symbols khỏi file .exe
+panic = "abort"     # Giảm overhead unwinding khi panic

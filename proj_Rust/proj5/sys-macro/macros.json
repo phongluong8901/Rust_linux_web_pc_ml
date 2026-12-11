@@ -1,0 +1,195 @@
+[
+  {
+    "name": "Go Clipboard + Chu ky",
+    "hotkey": "Ctrl+Shift+1",
+    "actions": [
+      {
+        "type": "Delay",
+        "ms": 80
+      },
+      {
+        "type": "TypeClipboard"
+      },
+      {
+        "type": "KeyClick",
+        "key": "enter"
+      },
+      {
+        "type": "TypeText",
+        "text": "--- Sent by sys-macro ---"
+      },
+      {
+        "type": "KeyClick",
+        "key": "enter"
+      }
+    ]
+  },
+  {
+    "name": "Ghi nhanh mau bao cao vao Clipboard",
+    "hotkey": "F9",
+    "actions": [
+      {
+        "type": "SetClipboard",
+        "text": "[Status] Build OK | All tests passed."
+      },
+      {
+        "type": "MoveMouse",
+        "x": 10,
+        "y": 0,
+        "relative": true
+      },
+      {
+        "type": "Delay",
+        "ms": 50
+      },
+      {
+        "type": "MoveMouse",
+        "x": -10,
+        "y": 0,
+        "relative": true
+      }
+    ]
+  },
+  {
+    "name": "Recorded Macro (F10)",
+    "hotkey": "Ctrl+Shift+3",
+    "actions": [
+      {
+        "type": "Delay",
+        "ms": 1967
+      },
+      {
+        "type": "MoveMouse",
+        "x": 799,
+        "y": 1052,
+        "relative": false
+      },
+      {
+        "type": "Click",
+        "button": "left"
+      },
+      {
+        "type": "Delay",
+        "ms": 567
+      },
+      {
+        "type": "TypeText",
+        "text": "n"
+      },
+      {
+        "type": "Delay",
+        "ms": 255
+      },
+      {
+        "type": "TypeText",
+        "text": "o"
+      },
+      {
+        "type": "Delay",
+        "ms": 568
+      },
+      {
+        "type": "KeyClick",
+        "key": "enter"
+      },
+      {
+        "type": "Delay",
+        "ms": 2799
+      },
+      {
+        "type": "TypeText",
+        "text": "1"
+      },
+      {
+        "type": "Delay",
+        "ms": 152
+      },
+      {
+        "type": "TypeText",
+        "text": "2"
+      },
+      {
+        "type": "Delay",
+        "ms": 153
+      },
+      {
+        "type": "TypeText",
+        "text": "3"
+      },
+      {
+        "type": "Delay",
+        "ms": 687
+      },
+      {
+        "type": "TypeText",
+        "text": "4"
+      },
+      {
+        "type": "Delay",
+        "ms": 207
+      },
+      {
+        "type": "TypeText",
+        "text": "5"
+      },
+      {
+        "type": "Delay",
+        "ms": 272
+      },
+      {
+        "type": "TypeText",
+        "text": "6"
+      },
+      {
+        "type": "Delay",
+        "ms": 1583
+      },
+      {
+        "type": "TypeText",
+        "text": "s"
+      },
+      {
+        "type": "Delay",
+        "ms": 1551
+      },
+      {
+        "type": "MoveMouse",
+        "x": 1046,
+        "y": 123,
+        "relative": false
+      },
+      {
+        "type": "Click",
+        "button": "left"
+      },
+      {
+        "type": "Delay",
+        "ms": 679
+      },
+      {
+        "type": "MoveMouse",
+        "x": 975,
+        "y": 122,
+        "relative": false
+      },
+      {
+        "type": "Click",
+        "button": "left"
+      },
+      {
+        "type": "Delay",
+        "ms": 1415
+      },
+      {
+        "type": "MoveMouse",
+        "x": 564,
+        "y": 422,
+        "relative": false
+      },
+      {
+        "type": "Click",
+        "button": "left"
+      }
+    ]
+  }
+]

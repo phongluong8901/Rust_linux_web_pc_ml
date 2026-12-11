@@ -1,0 +1,8 @@
+[package]
+name = "sys-watchdog"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+notify = "7"
+sysinfo = "0.33"

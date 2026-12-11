@@ -1,0 +1,5 @@
+{"ts":1796954575,"url":"https://example.com","engine":"CDP","via":"Headless-Chrome","ok":true,"attempts":1,"info":"title='Example Domain' | visible_chars=917","elapsed_ms":308}
+{"ts":1796954575,"url":"https://iana.org/help/example-domains","engine":"CDP","via":"Headless-Chrome","ok":true,"attempts":1,"info":"title='Example Domains' | visible_chars=1258","elapsed_ms":407}
+{"ts":1796954575,"url":"https://jsonplaceholder.typicode.com/todos/1","engine":"HTTP","via":"DIRECT","ok":true,"attempts":1,"info":"status=200 | bytes=83","elapsed_ms":448}
+{"ts":1796954575,"url":"https://jsonplaceholder.typicode.com/todos/2","engine":"HTTP","via":"DIRECT","ok":true,"attempts":1,"info":"status=200 | bytes=99","elapsed_ms":448}
+{"ts":1796954576,"url":"https://non-existent-domain-test-12345.invalid","engine":"HTTP","via":"FAILED","ok":false,"attempts":3,"info":"HTTP loi: error sending request for url (https://non-existent-domain-test-12345.invalid/)","elapsed_ms":1124}

@@ -1,0 +1,10 @@
+[package]
+name = "rust-hub"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+bytes = "1"
+sha1 = "0.10"
+base64 = "0.22"

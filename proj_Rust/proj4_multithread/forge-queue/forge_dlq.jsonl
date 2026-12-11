@@ -1,0 +1,2 @@
+{"ts":1796895626,"job_id":12,"payload":"task_data_12","attempt":2,"reason":"simulated_handler_error"}
+{"ts":1796895626,"job_id":7,"payload":"task_data_7","attempt":2,"reason":"timeout_after_150ms"}
