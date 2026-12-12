@@ -1,0 +1,9 @@
+[package]
+name = "p2p-drop"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+axum = { version = "0.8", features = ["ws"] }   # Web server + WebSocket cho Signaling
+tokio = { version = "1", features = ["full"] }  # Async runtime
+futures-util = "0.3"                            # Tách WebSocket thành 2 đầu đọc/ghi song song

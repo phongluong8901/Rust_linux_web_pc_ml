@@ -1,0 +1,9 @@
+[package]
+name = "graphql-api"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+axum = "0.8"                                     # Web server xử lý HTTP
+tokio = { version = "1", features = ["full"] }   # Async runtime
+async-graphql = "7"                              # Thư viện GraphQL chuẩn Rust (tự sinh Schema & GraphiQL)

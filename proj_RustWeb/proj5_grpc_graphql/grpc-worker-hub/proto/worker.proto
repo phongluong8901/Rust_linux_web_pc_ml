@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package worker;
+
+service WorkerHub {
+  rpc SendHeartbeat (HeartbeatReq) returns (HeartbeatResp);
+  rpc StreamMetrics (MetricsReq) returns (stream MetricEvent);
+  rpc CommandChannel (stream WorkerMsg) returns (stream MasterCmd); // [M] Bidirectional Streaming: gửi & nhận song song 2 chiều
+}
+
+message HeartbeatReq {
+  string worker_id = 1;
+  uint32 cpu_percent = 2;
+  uint32 ram_mb = 3;
+}
+
+message HeartbeatResp {
+  bool ok = 1;
+  string message = 2;
+}
+
+message MetricsReq {
+  string worker_id = 1;
+}
+
+message MetricEvent {
+  string worker_id = 1;
+  uint32 seq = 2;
+  uint32 cpu_percent = 3;
+  string log = 4;
+}
+
+message WorkerMsg { // [M] Tin nhắn Worker gửi lên Master (báo sẵn sàng / báo xong việc)
+  string worker_id = 1;
+  string status = 2;
+}
+
+message MasterCmd { // [M] Lệnh Master giao xuống cho Worker
+  string cmd_id = 1;
+  string action = 2;
+}

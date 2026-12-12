@@ -1,0 +1,16 @@
+{% for node in nodes %} <!-- [M] Duyệt danh sách node để sinh từng dòng bảng -->
+<tr>
+    <td>#{{ node.id }}</td> <!-- [M] Hiển thị ID của node -->
+    <td>{{ node.name }}</td>
+    <td class="{% if node.online %}online{% else %}offline{% endif %}">
+        {% if node.online %}ONLINE{% else %}OFFLINE{% endif %}
+    </td>
+    <td>{{ node.cpu }}%</td>
+    <td>
+        <!-- [M] Bấm nút -> gọi DELETE /nodes/{id} -> thay thẳng nội dung #node-rows -->
+        <button hx-delete="/nodes/{{ node.id }}" hx-target="#node-rows" hx-swap="innerHTML">
+            Xoa
+        </button>
+    </td>
+</tr>
+{% endfor %}

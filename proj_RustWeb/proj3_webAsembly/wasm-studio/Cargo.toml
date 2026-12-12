@@ -1,0 +1,10 @@
+[package]
+name = "wasm-studio"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"] # Báo cho Rust biên dịch ra file .wasm thay vì thư viện Rust nội bộ
+
+[dependencies]
+wasm-bindgen = "0.2" # Cầu nối tự sinh code JS để trình duyệt gọi được hàm Rust

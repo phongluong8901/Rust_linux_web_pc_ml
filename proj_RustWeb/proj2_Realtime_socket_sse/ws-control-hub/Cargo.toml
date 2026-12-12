@@ -1,0 +1,11 @@
+[package]
+name = "ws-control-hub"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+axum = { version = "0.8", features = ["ws"] } # Bật feature ws để hỗ trợ nâng cấp kết nối WebSocket
+tokio = { version = "1", features = ["full"] } # Runtime bất đồng bộ Tokio
+serde = { version = "1.0", features = ["derive"] } # [M] Parse JSON body lệnh điều khiển từ HTTP client
+serde_json = "1.0" # [M] Tạo phản hồi JSON bằng macro json!
+tokio-stream = { version = "0.1", features = ["sync"] } # [M] Cung cấp BroadcastStream để biến kênh broadcast thành luồng SSE

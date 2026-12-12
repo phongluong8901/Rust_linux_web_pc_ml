@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>WASM A* - Buoc 3 (Realtime)</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 16px;
+        }
+
+        .controls {
+            margin: 10px 0;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        canvas {
+            border: 1px solid #333;
+            cursor: crosshair;
+            display: block;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>WASM A* Pathfinding - Realtime & Map 100x100</h2>
+    <div class="controls">
+        <button id="btn30">Map 30x20</button> <!-- [M] Chuyển về lưới nhỏ 30x20 -->
+        <button id="btn100">Map 100x100 (10.000 o)</button> <!-- [M] Chuyển sang lưới lớn 100x100 -->
+        <button id="btnRand">Tao me cung ngau nhien</button> <!-- [M] Gọi hàm randomize() của Rust -->
+        <button id="btnClear">Xoa het tuong</button>
+        <span>Keo chuot trai de ve tuong (tu dong tim duong realtime), Shift + keo de xoa.</span>
+    </div>
+    <pre id="out">Dang khoi tao...</pre>
+    <canvas id="canvas" width="600" height="400"></canvas>
+
+    <script type="module">
+        import init, { Grid } from "./pkg/wasm_astar.js";
+
+        await init();
+
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+        const out = document.getElementById("out");
+
+        let cols = 30, rows = 20, cellSize = 20; // [M] Kích thước lưới linh hoạt
+        let start = [1, 1], goal = [28, 18];
+        let grid = null;
+        let isDrawing = false;
+        let currentPath = [];
+
+        function initGrid(c, r, size) { // [M] Khởi tạo lại struct Grid mới trong bộ nhớ WASM
+            cols = c; rows = r; cellSize = size;
+            canvas.width = cols * cellSize;
+            canvas.height = rows * cellSize;
+            start = [1, 1];
+            goal = [cols - 2, rows - 2];
+            grid = new Grid(cols, rows);
+            runAStar();
+        }
+
+        function runAStar() { // [M] Chạy A* trong Rust, đo tốc độ và vẽ lại ngay lập tức
+            const t0 = performance.now();
+            currentPath = grid.find_path(start[0], start[1], goal[0], goal[1]);
+            const ms = (performance.now() - t0).toFixed(3);
+            out.textContent = currentPath.length > 0
+                ? `Luoi ${cols}x${rows} | Tim thay duong (${currentPath.length / 2} buoc) trong ${ms} ms`
+                : `Luoi ${cols}x${rows} | Khong tim thay duong! (${ms} ms)`;
+            draw();
+        }
+
+        function draw() {
+            ctx.fillStyle = "#fff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            for (let y = 0; y < rows; y++) {
+                for (let x = 0; x < cols; x++) {
+                    if (grid.get_cell(x, y) === 1) { // [M] Chỉ vẽ ô tường màu đen để giảm số lệnh vẽ khi lưới 100x100
+                        ctx.fillStyle = "#222";
+                        ctx.fillRect(x * cellSize, y * cellSize, cellSize, cellSize);
+                    }
+                    if (cellSize >= 10) { // [M] Chỉ kẻ viền ô khi lưới nhỏ để giữ mượt 60fps trên map lớn
+                        ctx.strokeStyle = "#e5e7eb";
+                        ctx.strokeRect(x * cellSize, y * cellSize, cellSize, cellSize);
+                    }
+                }
+            }
+
+            ctx.fillStyle = "#3b82f6";
+            for (let i = 0; i < currentPath.length; i += 2) {
+                ctx.fillRect(currentPath[i] * cellSize, currentPath[i + 1] * cellSize, cellSize, cellSize);
+            }
+
+            ctx.fillStyle = "#22c55e";
+            ctx.fillRect(start[0] * cellSize, start[1] * cellSize, cellSize, cellSize);
+            ctx.fillStyle = "#ef4444";
+            ctx.fillRect(goal[0] * cellSize, goal[1] * cellSize, cellSize, cellSize);
+        }
+
+        function paintAt(e) {
+            const rect = canvas.getBoundingClientRect();
+            const x = Math.floor((e.clientX - rect.left) / cellSize);
+            const y = Math.floor((e.clientY - rect.top) / cellSize);
+            grid.set_wall(x, y, !e.shiftKey);
+            runAStar(); // [M] Tự động tìm lại đường ngay khi đang kéo chuột
+        }
+
+        canvas.onmousedown = (e) => { isDrawing = true; paintAt(e); };
+        canvas.onmousemove = (e) => { if (isDrawing) paintAt(e); };
+        window.onmouseup = () => { isDrawing = false; };
+
+        document.getElementById("btn30").onclick = () => initGrid(30, 20, 20);
+        document.getElementById("btn100").onclick = () => { // [M] Chuyển sang map 100x100 và tạo sẵn mê cung
+            initGrid(100, 100, 6);
+            grid.randomize(Date.now() >>> 0, 28); // [M] 28% mật độ tường ngẫu nhiên
+            grid.set_wall(start[0], start[1], false); // [M] Đảm bảo điểm Start không bị tường đè
+            grid.set_wall(goal[0], goal[1], false);   // [M] Đảm bảo điểm Goal không bị tường đè
+            runAStar();
+        };
+        document.getElementById("btnRand").onclick = () => {
+            grid.randomize(Date.now() >>> 0, 28);
+            grid.set_wall(start[0], start[1], false);
+            grid.set_wall(goal[0], goal[1], false);
+            runAStar();
+        };
+        document.getElementById("btnClear").onclick = () => {
+            grid.clear();
+            runAStar();
+        };
+
+        initGrid(30, 20, 20);
+    </script>
+</body>
+
+</html>

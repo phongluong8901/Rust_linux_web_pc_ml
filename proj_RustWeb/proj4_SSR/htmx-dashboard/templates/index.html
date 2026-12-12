@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>{{ title }}</title>
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+    <style>
+        body {
+            font-family: sans-serif;
+            max-width: 720px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+
+        form {
+            display: flex;
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        input {
+            padding: 6px 10px;
+            flex: 1;
+        }
+
+        button {
+            padding: 6px 12px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 8px 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #f3f4f6;
+        }
+
+        .online {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        .offline {
+            color: #dc2626;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>{{ title }}</h2>
+
+    <form hx-post="/nodes" hx-target="#node-rows" hx-swap="innerHTML" hx-on::after-request="this.reset()">
+        <input type="text" name="name" placeholder="Nhap ten node moi (vd: worker-pi-04)" required />
+        <button type="submit">Them Node</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Node</th>
+                <th>Trang thai</th>
+                <th>CPU (%)</th>
+                <th>Thao tac</th>
+            </tr>
+        </thead>
+        <!-- [M] Tự động gọi GET /nodes/rows mỗi 2 giây và thay nội dung bên trong tbody -->
+        <tbody id="node-rows" hx-get="/nodes/rows" hx-trigger="every 2s" hx-swap="innerHTML">
+            {% include "rows.html" %}
+        </tbody>
+    </table>
+</body>
+
+</html>

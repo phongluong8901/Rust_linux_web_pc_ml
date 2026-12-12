@@ -1,0 +1,2 @@
+[[proxy]] # [M] Chuyển tiếp mọi request /api/* từ cổng 8091 sang Backend 8092
+backend = "http://127.0.0.1:8092/api"

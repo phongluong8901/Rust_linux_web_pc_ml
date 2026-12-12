@@ -1,0 +1,11 @@
+[package]
+name = "ws-worker-agent"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] } # Runtime bất đồng bộ Tokio
+tokio-tungstenite = "0.26" # Thư viện WebSocket Client bất đồng bộ cho Tokio
+futures-util = "0.3" # Cung cấp trait SinkExt (send) và StreamExt (next, split)
+serde = { version = "1.0", features = ["derive"] } # [M] Chuyển enum gói tin của Worker sang JSON
+serde_json = "1.0" # [M] Tuần tự hóa gói tin thành chuỗi JSON

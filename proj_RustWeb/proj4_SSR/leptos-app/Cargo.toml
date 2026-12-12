@@ -1,0 +1,16 @@
+[package]
+name = "leptos-app"
+version = "0.1.0"
+edition = "2024"
+default-run = "leptos-app" # [M] Mặc định chạy binary Frontend khi gọi trunk
+
+[dependencies]
+serde = { version = "1", features = ["derive"] } # [M] Dùng chung cho cả Frontend & Backend
+
+[target.'cfg(target_arch = "wasm32")'.dependencies] # [M] Chỉ biên dịch cho Frontend WASM
+leptos = { version = "0.7", features = ["csr"] }
+gloo-net = "0.6" # [M] Gọi HTTP fetch từ Rust WASM sang Backend
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies] # [M] Chỉ biên dịch cho Backend Native
+axum = "0.8"
+tokio = { version = "1", features = ["full"] }

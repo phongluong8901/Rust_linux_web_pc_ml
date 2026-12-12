@@ -1,0 +1,14 @@
+[package]
+name = "grpc-worker-hub"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tonic = "0.12"                                   # Thư viện gRPC (HTTP/2) cho Rust
+prost = "0.13"                                   # Mã hóa/giải mã nhị phân Protocol Buffers
+tokio = { version = "1", features = ["full"] }   # Async runtime cho tonic
+tokio-stream = "0.1" # [M] Bọc kênh mpsc thành Stream trả về cho Server Streaming RPC
+
+[build-dependencies]
+tonic-build = "0.12"                             # Tự sinh code Rust từ file .proto lúc compile
+protoc-bin-vendored = "3"                        # Tự cấp sẵn protoc.exe trên Windows

@@ -1,0 +1,11 @@
+[package]
+name = "job-queue-server"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+axum = "0.8" # Framework web HTTP xử lý API đẩy và xem job
+tokio = { version = "1", features = ["full"] } # Runtime bất đồng bộ Tokio
+serde = { version = "1.0", features = ["derive"] } # Chuyển đổi struct Rust sang JSON và ngược lại
+serde_json = "1.0" # Kiểu JSON động cho payload và macro json!
+sqlx = { version = "0.8", features = ["runtime-tokio", "sqlite"] } # Kết nối SQLite bất đồng bộ lưu hàng đợi bền vững

@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package worker;
+
+service WorkerHub {
+  rpc SendHeartbeat (HeartbeatReq) returns (HeartbeatResp);
+  rpc StreamMetrics (MetricsReq) returns (stream MetricEvent); // [M] Server Streaming: 1 request -> nhiều response liên tiếp
+}
+
+message HeartbeatReq {
+  string worker_id = 1;
+  uint32 cpu_percent = 2;
+  uint32 ram_mb = 3;
+}
+
+message HeartbeatResp {
+  bool ok = 1;
+  string message = 2;
+}
+
+message MetricsReq { // [M] Yêu cầu đăng ký nhận luồng metrics của 1 worker
+  string worker_id = 1;
+}
+
+message MetricEvent { // [M] Mỗi gói tin Server đẩy về trong luồng stream
+  string worker_id = 1;
+  uint32 seq = 2;
+  uint32 cpu_percent = 3;
+  string log = 4;
+}

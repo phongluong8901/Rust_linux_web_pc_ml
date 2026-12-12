@@ -1,0 +1,18 @@
+syntax = "proto3";                  // Dùng chuẩn Protobuf phiên bản 3
+
+package worker;                     // Tên package (Rust sẽ sinh module tên worker)
+
+service WorkerHub {                 // Định nghĩa các hàm RPC mà Server cung cấp
+  rpc SendHeartbeat (HeartbeatReq) returns (HeartbeatResp); // Unary RPC: 1 request -> 1 response
+}
+
+message HeartbeatReq {              // Dữ liệu Worker gửi lên Master
+  string worker_id = 1;             // Số 1, 2, 3 là tag định danh trường (dùng để nén nhị phân)
+  uint32 cpu_percent = 2;
+  uint32 ram_mb = 3;
+}
+
+message HeartbeatResp {             // Dữ liệu Master trả về cho Worker
+  bool ok = 1;
+  string message = 2;
+}

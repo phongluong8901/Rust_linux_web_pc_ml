@@ -1,0 +1,10 @@
+[package]
+name = "htmx-dashboard"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+axum = "0.8"                                     # Web framework xử lý HTTP route
+tokio = { version = "1", features = ["full"] }   # Async runtime cho axum
+askama = "0.12"                                  # Template engine biên dịch HTML vào thẳng binary Rust
+serde = { version = "1", features = ["derive"] } # [M] Giải mã dữ liệu Form HTML gửi lên

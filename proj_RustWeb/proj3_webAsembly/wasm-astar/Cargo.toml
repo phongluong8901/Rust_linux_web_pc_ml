@@ -1,0 +1,10 @@
+[package]
+name = "wasm-astar"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"] # Biên dịch ra file .wasm cho trình duyệt
+
+[dependencies]
+wasm-bindgen = "0.2" # Cầu nối xuất struct và method Rust sang JS

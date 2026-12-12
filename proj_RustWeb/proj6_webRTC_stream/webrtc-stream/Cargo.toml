@@ -1,0 +1,11 @@
+[package]
+name = "webrtc-stream"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+axum = "0.8"                                     # HTTP server phục vụ trang web và POST /offer
+tokio = { version = "1", features = ["full"] }   # Async runtime
+webrtc = "0.12"                                  # Thư viện WebRTC viết thuần Rust (webrtc-rs)
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

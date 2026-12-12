@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>WASM Studio - Buoc 4</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 16px;
+        }
+
+        .controls {
+            margin: 12px 0;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        canvas {
+            border: 1px solid #ccc;
+            max-width: 100%;
+            display: block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>WASM Studio - Loc anh tren Canvas</h2>
+    <div class="controls">
+        <input type="file" id="fileInput" accept="image/*" />
+        <button id="btnGray">Grayscale (Den trang)</button>
+        <button id="btnInvert">Invert (Am ban)</button>
+        <button id="btnSobel">Sobel Edge (Vien anh)</button>
+        <button id="btnReset">Reset anh goc</button>
+    </div>
+    <div class="controls"> <!-- [M] Hàng điều khiển thanh trượt realtime -->
+        <label for="sliderThresh">Threshold: <strong id="threshVal">128</strong></label>
+        <!-- [M] Hiển thị giá trị ngưỡng hiện tại -->
+        <input type="range" id="sliderThresh" min="0" max="255" value="128" /> <!-- [M] Thanh trượt 0..255 -->
+    </div>
+    <pre id="out">Chon anh hoac dung hinh mau ben duoi...</pre>
+    <canvas id="canvas" width="600" height="360"></canvas>
+
+    <script type="module">
+        import init, { grayscale, invert, sobel_edge, threshold } from "./pkg/wasm_studio.js"; // [M] Nhập thêm hàm threshold
+
+        await init();
+
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+        const out = document.getElementById("out");
+        const sliderThresh = document.getElementById("sliderThresh"); // [M] Lấy phần tử thanh trượt
+        const threshVal = document.getElementById("threshVal"); // [M] Lấy nhãn hiển thị số ngưỡng
+        let originalImageData = null;
+
+        function drawSample() {
+            const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            grad.addColorStop(0, "#ff4d4d");
+            grad.addColorStop(0.5, "#33cc66");
+            grad.addColorStop(1, "#3366ff");
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "white";
+            ctx.font = "bold 36px sans-serif";
+            ctx.fillText("RUST WASM STUDIO", 120, 190);
+            originalImageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        }
+
+        function applyFilter(name, filterFn) {
+            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const t0 = performance.now();
+            filterFn(imgData.data, canvas.width, canvas.height);
+            const ms = (performance.now() - t0).toFixed(2);
+            ctx.putImageData(imgData, 0, 0);
+            out.textContent = `Da chay ${name} cho ${canvas.width}x${canvas.height} px (${imgData.data.length} bytes) trong ${ms} ms`;
+        }
+
+        document.getElementById("fileInput").onchange = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const img = new Image();
+            img.onload = () => {
+                canvas.width = img.width;
+                canvas.height = img.height;
+                ctx.drawImage(img, 0, 0);
+                originalImageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                out.textContent = `Da nap anh ${img.width}x${img.height} px`;
+            };
+            img.src = URL.createObjectURL(file);
+        };
+
+        document.getElementById("btnGray").onclick = () => applyFilter("grayscale", grayscale);
+        document.getElementById("btnInvert").onclick = () => applyFilter("invert", invert);
+        document.getElementById("btnSobel").onclick = () => applyFilter("sobel_edge", sobel_edge);
+        document.getElementById("btnReset").onclick = () => {
+            if (originalImageData) ctx.putImageData(originalImageData, 0, 0);
+            out.textContent = "Da khoi phuc anh goc.";
+        };
+
+        sliderThresh.oninput = () => { // [M] Chạy liên tục ngay khi đang kéo thanh trượt
+            if (!originalImageData) return; // [M] Bỏ qua nếu chưa có ảnh gốc
+            const level = Number(sliderThresh.value); // [M] Đọc giá trị ngưỡng hiện tại (0..255)
+            threshVal.textContent = level; // [M] Cập nhật con số hiển thị bên cạnh thanh trượt
+
+            const copy = new ImageData( // [M] Tạo bản sao từ ảnh gốc để không làm hỏng dữ liệu khi kéo qua lại
+                new Uint8ClampedArray(originalImageData.data),
+                originalImageData.width,
+                originalImageData.height
+            );
+
+            const t0 = performance.now(); // [M] Bắt đầu đo thời gian xử lý
+            threshold(copy.data, level); // [M] Gọi hàm Rust WASM lọc ngưỡng trực tiếp
+            const ms = (performance.now() - t0).toFixed(2); // [M] Tính thời gian thực thi (ms)
+            ctx.putImageData(copy, 0, 0); // [M] Vẽ kết quả lên Canvas ngay lập tức
+            out.textContent = `Threshold = ${level} (${canvas.width}x${canvas.height} px) trong ${ms} ms`;
+        };
+
+        drawSample();
+    </script>
+</body>
+
+</html>
