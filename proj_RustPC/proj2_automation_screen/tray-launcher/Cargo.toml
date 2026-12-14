@@ -1,0 +1,11 @@
+[package]
+name = "tray-launcher"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tao = "0.30"        # Vòng lặp sự kiện hệ điều hành (Win32 message loop) cần cho System Tray
+serde = { version = "1", features = ["derive"] } # [M] Ánh xạ struct <-> JSON
+serde_json = "1"                                 # [M] Đọc/ghi file launcher.json
+tray-icon = "0.19"  # Tạo biểu tượng và menu chuột phải dưới khay hệ thống Windows
+global-hotkey = "0.6" # [M] Đăng ký và bắt tổ hợp phím tắt toàn hệ thống

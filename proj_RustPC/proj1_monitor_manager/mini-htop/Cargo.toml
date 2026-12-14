@@ -1,0 +1,9 @@
+[package]
+name = "mini-htop"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ratatui = "0.29"    # Thư viện vẽ giao diện Terminal (TUI)
+crossterm = "0.28"  # Bắt sự kiện bàn phím (bấm 'q' để thoát)
+sysinfo = "0.33"    # Đọc thông số phần cứng (CPU, RAM, Process...) đa nền tảng

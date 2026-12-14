@@ -1,0 +1,10 @@
+[package]
+name = "clipboard-vault"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+arboard = "3"                                        # Đọc/ghi clipboard đa nền tảng (Windows, Linux, macOS)
+rusqlite = { version = "0.32", features = ["bundled"] } # Nhúng sẵn mã nguồn SQLite khi biên dịch
+ratatui = "0.29"    # [M] Vẽ giao diện TUI
+crossterm = "0.28"  # [M] Bắt sự kiện bàn phím trong TUI

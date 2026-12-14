@@ -1,0 +1,10 @@
+[package]
+name = "file-organizer"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+walkdir = "2"       # Duyệt file trong thư mục gọn nhẹ, hỗ trợ giới hạn độ sâu (max_depth)
+notify = "7"        # [M] Lắng nghe sự kiện tạo/đổi tên file từ hệ điều hành theo thời gian thực
+serde = { version = "1", features = ["derive"] } # [M] Ánh xạ struct <-> JSON
+serde_json = "1"                                 # [M] Đọc/ghi rules.json và lịch sử undo

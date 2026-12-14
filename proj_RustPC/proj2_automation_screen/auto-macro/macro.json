@@ -1,0 +1,714 @@
+[
+  {
+    "delay_ms": 957,
+    "action": {
+      "type": "MouseMove",
+      "x": 1250,
+      "y": 703
+    }
+  },
+  {
+    "delay_ms": 55,
+    "action": {
+      "type": "MouseMove",
+      "x": 1219,
+      "y": 763
+    }
+  },
+  {
+    "delay_ms": 56,
+    "action": {
+      "type": "MouseMove",
+      "x": 1134,
+      "y": 812
+    }
+  },
+  {
+    "delay_ms": 55,
+    "action": {
+      "type": "MouseMove",
+      "x": 1047,
+      "y": 834
+    }
+  },
+  {
+    "delay_ms": 55,
+    "action": {
+      "type": "MouseMove",
+      "x": 933,
+      "y": 834
+    }
+  },
+  {
+    "delay_ms": 55,
+    "action": {
+      "type": "MouseMove",
+      "x": 777,
+      "y": 832
+    }
+  },
+  {
+    "delay_ms": 56,
+    "action": {
+      "type": "MouseMove",
+      "x": 681,
+      "y": 801
+    }
+  },
+  {
+    "delay_ms": 56,
+    "action": {
+      "type": "MouseMove",
+      "x": 619,
+      "y": 755
+    }
+  },
+  {
+    "delay_ms": 55,
+    "action": {
+      "type": "MouseMove",
+      "x": 588,
+      "y": 701
+    }
+  },
+  {
+    "delay_ms": 56,
+    "action": {
+      "type": "MouseMove",
+      "x": 578,
+      "y": 627
+    }
+  },
+  {
+    "delay_ms": 56,
+    "action": {
+      "type": "MouseMove",
+      "x": 601,
+      "y": 561
+    }
+  },
+  {
+    "delay_ms": 55,
+    "action": {
+      "type": "MouseMove",
+      "x": 672,
+      "y": 510
+    }
+  },
+  {
+    "delay_ms": 55,
+    "action": {
+      "type": "MouseMove",
+      "x": 765,
+      "y": 485
+    }
+  },
+  {
+    "delay_ms": 56,
+    "action": {
+      "type": "MouseMove",
+      "x": 892,
+      "y": 483
+    }
+  },
+  {
+    "delay_ms": 55,
+    "action": {
+      "type": "MouseMove",
+      "x": 996,
+      "y": 502
+    }
+  },
+  {
+    "delay_ms": 55,
+    "action": {
+      "type": "MouseMove",
+      "x": 1091,
+      "y": 532
+    }
+  },
+  {
+    "delay_ms": 55,
+    "action": {
+      "type": "MouseMove",
+      "x": 1163,
+      "y": 576
+    }
+  },
+  {
+    "delay_ms": 56,
+    "action": {
+      "type": "MouseMove",
+      "x": 1200,
+      "y": 599
+    }
+  },
+  {
+    "delay_ms": 440,
+    "action": {
+      "type": "MouseMove",
+      "x": 1209,
+      "y": 613
+    }
+  },
+  {
+    "delay_ms": 55,
+    "action": {
+      "type": "MouseMove",
+      "x": 1271,
+      "y": 823
+    }
+  },
+  {
+    "delay_ms": 56,
+    "action": {
+      "type": "MouseMove",
+      "x": 1287,
+      "y": 943
+    }
+  },
+  {
+    "delay_ms": 55,
+    "action": {
+      "type": "MouseMove",
+      "x": 1287,
+      "y": 984
+    }
+  },
+  {
+    "delay_ms": 56,
+    "action": {
+      "type": "MouseMove",
+      "x": 1287,
+      "y": 1014
+    }
+  },
+  {
+    "delay_ms": 63,
+    "action": {
+      "type": "MouseMove",
+      "x": 1285,
+      "y": 1022
+    }
+  },
+  {
+    "delay_ms": 63,
+    "action": {
+      "type": "MouseMove",
+      "x": 1286,
+      "y": 1035
+    }
+  },
+  {
+    "delay_ms": 56,
+    "action": {
+      "type": "MouseMove",
+      "x": 1288,
+      "y": 1042
+    }
+  },
+  {
+    "delay_ms": 55,
+    "action": {
+      "type": "MouseMove",
+      "x": 1290,
+      "y": 1049
+    }
+  },
+  {
+    "delay_ms": 200,
+    "action": {
+      "type": "MouseDown",
+      "button": "Left"
+    }
+  },
+  {
+    "delay_ms": 103,
+    "action": {
+      "type": "MouseUp",
+      "button": "Left"
+    }
+  },
+  {
+    "delay_ms": 903,
+    "action": {
+      "type": "MouseMove",
+      "x": 1298,
+      "y": 1048
+    }
+  },
+  {
+    "delay_ms": 55,
+    "action": {
+      "type": "MouseMove",
+      "x": 1391,
+      "y": 627
+    }
+  },
+  {
+    "delay_ms": 55,
+    "action": {
+      "type": "MouseMove",
+      "x": 1465,
+      "y": 341
+    }
+  },
+  {
+    "delay_ms": 56,
+    "action": {
+      "type": "MouseMove",
+      "x": 1454,
+      "y": 250
+    }
+  },
+  {
+    "delay_ms": 55,
+    "action": {
+      "type": "MouseMove",
+      "x": 1438,
+      "y": 231
+    }
+  },
+  {
+    "delay_ms": 72,
+    "action": {
+      "type": "MouseMove",
+      "x": 1435,
+      "y": 225
+    }
+  },
+  {
+    "delay_ms": 63,
+    "action": {
+      "type": "MouseMove",
+      "x": 1432,
+      "y": 222
+    }
+  },
+  {
+    "delay_ms": 55,
+    "action": {
+      "type": "MouseMove",
+      "x": 1430,
+      "y": 216
+    }
+  },
+  {
+    "delay_ms": 56,
+    "action": {
+      "type": "MouseMove",
+      "x": 1427,
+      "y": 209
+    }
+  },
+  {
+    "delay_ms": 112,
+    "action": {
+      "type": "MouseMove",
+      "x": 1425,
+      "y": 203
+    }
+  },
+  {
+    "delay_ms": 104,
+    "action": {
+      "type": "MouseDown",
+      "button": "Left"
+    }
+  },
+  {
+    "delay_ms": 79,
+    "action": {
+      "type": "MouseUp",
+      "button": "Left"
+    }
+  },
+  {
+    "delay_ms": 167,
+    "action": {
+      "type": "MouseMove",
+      "x": 1422,
+      "y": 202
+    }
+  },
+  {
+    "delay_ms": 55,
+    "action": {
+      "type": "MouseMove",
+      "x": 1401,
+      "y": 241
+    }
+  },
+  {
+    "delay_ms": 55,
+    "action": {
+      "type": "MouseMove",
+      "x": 1371,
+      "y": 284
+    }
+  },
+  {
+    "delay_ms": 56,
+    "action": {
+      "type": "MouseMove",
+      "x": 1316,
+      "y": 316
+    }
+  },
+  {
+    "delay_ms": 55,
+    "action": {
+      "type": "MouseMove",
+      "x": 1269,
+      "y": 334
+    }
+  },
+  {
+    "delay_ms": 784,
+    "action": {
+      "type": "KeyDown",
+      "key": "KeyC"
+    }
+  },
+  {
+    "delay_ms": 128,
+    "action": {
+      "type": "KeyDown",
+      "key": "KeyO"
+    }
+  },
+  {
+    "delay_ms": 39,
+    "action": {
+      "type": "KeyUp",
+      "key": "KeyC"
+    }
+  },
+  {
+    "delay_ms": 81,
+    "action": {
+      "type": "KeyDown",
+      "key": "KeyN"
+    }
+  },
+  {
+    "delay_ms": 62,
+    "action": {
+      "type": "KeyUp",
+      "key": "KeyO"
+    }
+  },
+  {
+    "delay_ms": 0,
+    "action": {
+      "type": "KeyDown",
+      "key": "Space"
+    }
+  },
+  {
+    "delay_ms": 79,
+    "action": {
+      "type": "KeyUp",
+      "key": "KeyN"
+    }
+  },
+  {
+    "delay_ms": 3,
+    "action": {
+      "type": "KeyDown",
+      "key": "KeyG"
+    }
+  },
+  {
+    "delay_ms": 44,
+    "action": {
+      "type": "KeyUp",
+      "key": "Space"
+    }
+  },
+  {
+    "delay_ms": 40,
+    "action": {
+      "type": "KeyDown",
+      "key": "KeyA"
+    }
+  },
+  {
+    "delay_ms": 31,
+    "action": {
+      "type": "KeyUp",
+      "key": "KeyG"
+    }
+  },
+  {
+    "delay_ms": 111,
+    "action": {
+      "type": "KeyUp",
+      "key": "KeyA"
+    }
+  },
+  {
+    "delay_ms": 24,
+    "action": {
+      "type": "KeyDown",
+      "key": "KeyF"
+    }
+  },
+  {
+    "delay_ms": 0,
+    "action": {
+      "type": "KeyDown",
+      "key": "Backspace"
+    }
+  },
+  {
+    "delay_ms": 0,
+    "action": {
+      "type": "KeyUp",
+      "key": "Backspace"
+    }
+  },
+  {
+    "delay_ms": 1,
+    "action": {
+      "type": "KeyDown",
+      "key": "Unknown(231)"
+    }
+  },
+  {
+    "delay_ms": 0,
+    "action": {
+      "type": "KeyUp",
+      "key": "Unknown(231)"
+    }
+  },
+  {
+    "delay_ms": 116,
+    "action": {
+      "type": "KeyUp",
+      "key": "KeyF"
+    }
+  },
+  {
+    "delay_ms": 1367,
+    "action": {
+      "type": "MouseMove",
+      "x": 1258,
+      "y": 339
+    }
+  },
+  {
+    "delay_ms": 55,
+    "action": {
+      "type": "MouseMove",
+      "x": 1271,
+      "y": 381
+    }
+  },
+  {
+    "delay_ms": 64,
+    "action": {
+      "type": "MouseMove",
+      "x": 1275,
+      "y": 400
+    }
+  },
+  {
+    "delay_ms": 63,
+    "action": {
+      "type": "MouseMove",
+      "x": 1276,
+      "y": 403
+    }
+  },
+  {
+    "delay_ms": 112,
+    "action": {
+      "type": "MouseMove",
+      "x": 1276,
+      "y": 403
+    }
+  },
+  {
+    "delay_ms": 55,
+    "action": {
+      "type": "MouseMove",
+      "x": 1278,
+      "y": 397
+    }
+  },
+  {
+    "delay_ms": 56,
+    "action": {
+      "type": "MouseMove",
+      "x": 1280,
+      "y": 395
+    }
+  },
+  {
+    "delay_ms": 96,
+    "action": {
+      "type": "MouseMove",
+      "x": 1282,
+      "y": 395
+    }
+  },
+  {
+    "delay_ms": 56,
+    "action": {
+      "type": "MouseMove",
+      "x": 1313,
+      "y": 396
+    }
+  },
+  {
+    "delay_ms": 1967,
+    "action": {
+      "type": "MouseMove",
+      "x": 1325,
+      "y": 404
+    }
+  },
+  {
+    "delay_ms": 55,
+    "action": {
+      "type": "MouseMove",
+      "x": 1248,
+      "y": 478
+    }
+  },
+  {
+    "delay_ms": 56,
+    "action": {
+      "type": "MouseMove",
+      "x": 1177,
+      "y": 542
+    }
+  },
+  {
+    "delay_ms": 56,
+    "action": {
+      "type": "MouseMove",
+      "x": 1152,
+      "y": 557
+    }
+  },
+  {
+    "delay_ms": 55,
+    "action": {
+      "type": "MouseMove",
+      "x": 1139,
+      "y": 564
+    }
+  },
+  {
+    "delay_ms": 55,
+    "action": {
+      "type": "MouseMove",
+      "x": 1111,
+      "y": 580
+    }
+  },
+  {
+    "delay_ms": 55,
+    "action": {
+      "type": "MouseMove",
+      "x": 1085,
+      "y": 593
+    }
+  },
+  {
+    "delay_ms": 168,
+    "action": {
+      "type": "MouseMove",
+      "x": 1076,
+      "y": 596
+    }
+  },
+  {
+    "delay_ms": 56,
+    "action": {
+      "type": "MouseMove",
+      "x": 1075,
+      "y": 586
+    }
+  },
+  {
+    "delay_ms": 56,
+    "action": {
+      "type": "MouseMove",
+      "x": 1077,
+      "y": 564
+    }
+  },
+  {
+    "delay_ms": 55,
+    "action": {
+      "type": "MouseMove",
+      "x": 1023,
+      "y": 352
+    }
+  },
+  {
+    "delay_ms": 55,
+    "action": {
+      "type": "MouseMove",
+      "x": 863,
+      "y": 110
+    }
+  },
+  {
+    "delay_ms": 56,
+    "action": {
+      "type": "MouseMove",
+      "x": 770,
+      "y": 27
+    }
+  },
+  {
+    "delay_ms": 56,
+    "action": {
+      "type": "MouseMove",
+      "x": 759,
+      "y": 17
+    }
+  },
+  {
+    "delay_ms": 55,
+    "action": {
+      "type": "MouseMove",
+      "x": 759,
+      "y": 8
+    }
+  },
+  {
+    "delay_ms": 112,
+    "action": {
+      "type": "MouseMove",
+      "x": 759,
+      "y": 8
+    }
+  },
+  {
+    "delay_ms": 55,
+    "action": {
+      "type": "MouseMove",
+      "x": 759,
+      "y": 29
+    }
+  },
+  {
+    "delay_ms": 160,
+    "action": {
+      "type": "MouseDown",
+      "button": "Left"
+    }
+  },
+  {
+    "delay_ms": 104,
+    "action": {
+      "type": "MouseUp",
+      "button": "Left"
+    }
+  }
+]

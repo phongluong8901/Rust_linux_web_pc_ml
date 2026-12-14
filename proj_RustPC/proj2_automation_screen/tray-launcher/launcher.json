@@ -1,0 +1,24 @@
+{
+  "actions": [
+    {
+      "label": "Mo Notepad",
+      "command": "notepad.exe",
+      "args": [],
+      "hotkey": "Ctrl+Alt+N"
+    },
+    {
+      "label": "Mo Calculator",
+      "command": "calc.exe",
+      "args": [],
+      "hotkey": "Ctrl+Alt+C"
+    },
+    {
+      "label": "Mo Explorer (O D:)",
+      "command": "explorer.exe",
+      "args": [
+        "D:\\"
+      ],
+      "hotkey": "Ctrl+Alt+E"
+    }
+  ]
+}

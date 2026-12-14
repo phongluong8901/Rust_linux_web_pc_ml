@@ -1,0 +1,8 @@
+[package]
+name = "smart-capture"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+xcap = "0.0.14"     # Chụp ảnh màn hình và từng cửa sổ tốc độ cao (đa nền tảng)
+image = "0.25"      # Xử lý ảnh (cắt, đổi kích thước, nén PNG/JPEG)
