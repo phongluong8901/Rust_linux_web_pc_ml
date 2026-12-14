@@ -1,0 +1,12 @@
+[package]
+name = "mini-waf"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+axum = "0.8"                                     # Nhận HTTP request từ khách hàng
+tokio = { version = "1", features = ["full"] }   # Async runtime
+reqwest = "0.12"                                 # Chuyển tiếp HTTP request vào backend
+regex = "1"                                      # [M] Bộ máy Regex soi SQLi, XSS, Path Traversal, Bot
+serde = { version = "1", features = ["derive"] } # [M] Serialize/Deserialize JSON cho API & Log
+serde_json = "1"                                 # [M] Xuất từng dòng JSONL ra file waf_attacks.jsonl

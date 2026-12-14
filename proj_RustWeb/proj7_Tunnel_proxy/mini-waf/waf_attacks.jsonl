@@ -1,0 +1,3 @@
+{"timestamp":1797220774,"ip":"127.0.0.1","method":"GET","uri":"/api/login?user=admin'%20OR%201=1--","user_agent":"curl/8.23.0","reason":"SQL Injection (SQLi) trong URI/Query"}
+{"timestamp":1797220777,"ip":"127.0.0.1","method":"GET","uri":"/shop?code=secret_promo","user_agent":"curl/8.23.0","reason":"Tu khoa bi chan dong ('secret_promo')"}
+{"timestamp":1797220782,"ip":"127.0.0.1","method":"GET","uri":"/api/products?id=42","user_agent":"curl/8.23.0","reason":"IP bi chan dong (127.0.0.1)"}
