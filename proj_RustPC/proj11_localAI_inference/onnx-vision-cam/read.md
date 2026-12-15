@@ -1,0 +1,5 @@
+Sang Nhóm 11 (RustPC — AI Cục bộ & Xử lý Thông minh trên PC) với Project 1: onnx-vision-cam (ort + nokhwa + image) — nạp mô hình ONNX (YOLOv8n) chạy suy luận trực tiếp trên PC để nhận diện vật thể từ Webcam theo thời gian thực, hoàn toàn offline.
+Lộ trình 3 bước cho onnx-vision-cam:
+Bước 1: Kết nối và đọc luồng khung hình trực tiếp từ Webcam trên Windows bằng nokhwa (backend Windows Media Foundation input-msmf), giải mã sang ảnh RGB, đo tốc độ khung hình (FPS) thực tế và lưu ảnh kiểm tra webcam_preview.jpg.
+Bước 2: Tích hợp ort (ONNX Runtime) + ndarray, nạp mô hình yolov8n.onnx, viết pipeline tiền xử lý ảnh (resize 640x640, chuẩn hóa 0..1, chuyển định dạng HWC -> NCHW) và hậu xử lý (Non-Maximum Suppression - NMS) để nhận diện vật thể từ Webcam theo thời gian thực.
+Bước 3: Hiển thị cửa sổ Live Video trực tiếp bằng minifb, vẽ khung chữ nhật (Bounding Box) kèm nhãn lớp (person, bottle, laptop, cell phone...) và độ tin cậy lên từng khung hình Webcam.

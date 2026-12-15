@@ -1,0 +1,8 @@
+[package]
+name = "cam-snap"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+nokhwa = { version = "0.10", features = ["input-native"] } # Truy cập Webcam native (MSMF trên Windows, V4L2 trên Linux)
+image = "0.24"                                             # Xử lý và lưu ảnh PNG/JPEG khớp với nokhwa

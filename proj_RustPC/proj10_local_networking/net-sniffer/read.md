@@ -1,0 +1,5 @@
+Sang Project 2 của Nhóm 10 (RustPC — Local Networking): net-sniffer (Raw Socket + Packet Parser) — bộ bắt và phân tích gói tin mạng thời gian thực (IPv4 / TCP / UDP / ICMP) đi qua card Wi-Fi/Ethernet trên Windows, hoạt động như một Wireshark thu nhỏ ngay trong Terminal mà không cần cài thêm driver ngoài.
+Lộ trình 3 bước cho net-sniffer:
+Bước 1: Tự động phát hiện địa chỉ IPv4 của card Wi-Fi/Ethernet đang kết nối mạng, mở Windows Raw Socket (SIO_RCVALL) để bắt toàn bộ gói tin IPv4 vào/ra theo thời gian thực, tự giải mã IPv4 Header và Transport Header (TCP / UDP / ICMP) kèm cờ TCP (SYN, ACK, FIN, PSH, RST).
+Bước 2: Bổ sung bộ lọc gói tin từ dòng lệnh (tcp, udp, icmp, port <cổng>, ip <địa_chỉ>) và Deep Packet Inspection (DPI) tầng ứng dụng: tự động trích xuất tiêu đề HTTP (GET, POST, Host:), tên miền truy vấn DNS và SNI bên trong gói bắt tay TLS ClientHello (nhận diện tên miền HTTPS đang truy cập).
+Bước 3: Tích hợp bảng thống kê lưu lượng trực tiếp (tổng số gói, tổng dung lượng KB/MB, tỷ lệ TCP/UDP/ICMP, Top IP giao tiếp nhiều nhất) và xuất lưu vết gói tin ra file capture.jsonl.

@@ -1,0 +1,5 @@
+Sang Project 2 (project cuối của Nhóm 8 — RustPC): cdp-inspector (tokio-tungstenite + reqwest) — công cụ kết nối thẳng vào Chrome DevTools Protocol (CDP) qua HTTP và WebSocket từ Rust để điều khiển tab trình duyệt Chrome/Edge, chạy JavaScript, chụp ảnh màn hình và trích xuất DOM mà không cần Selenium hay Playwright.
+Lộ trình 3 bước cho cdp-inspector:
+Bước 1: Gọi HTTP endpoint [http://127.0.0.1:9222/json](http://127.0.0.1:9222/json) bằng reqwest để liệt kê các tab đang mở (tabs), mở kết nối WebSocket bằng tokio-tungstenite tới tab mục tiêu để điều hướng trang (goto <url> qua Page.navigate) và thực thi mã JavaScript (eval <js> qua Runtime.evaluate).
+Bước 2: Chụp ảnh trang web lưu thành file PNG (screenshot [file.png] qua Page.captureScreenshot + giải mã base64) và trích xuất toàn bộ cây DOM HTML (dom [file.html]).
+Bước 3: Tự động hóa quy trình thu thập dữ liệu (scrape <url> <css_selector>): điều hướng tới URL, lắng nghe sự kiện bất đồng bộ Page.loadEventFired từ trình duyệt qua WebSocket, truy vấn toàn bộ phần tử khớp bộ chọn CSS và xuất ra file JSON.

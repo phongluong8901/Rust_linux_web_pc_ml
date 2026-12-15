@@ -1,0 +1,9 @@
+[package]
+name = "onnx-vision-cam"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+image = "0.25" # [M] Bỏ nokhwa, dùng trực tiếp image mới nhất để đọc/resize/lưu ảnh
+# [M] Dùng load-dynamic để nạp trực tiếp onnxruntime.dll lúc chạy, tránh lỗi build-script trên windows-gnu
+ort = { version = "=2.0.0-rc.9", default-features = false, features = ["load-dynamic"] }

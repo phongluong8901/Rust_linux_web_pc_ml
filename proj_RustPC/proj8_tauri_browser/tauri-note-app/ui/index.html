@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>RustPC Note App</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            display: flex;
+            height: 100vh;
+            background: #18181b;
+            color: #f4f4f5;
+        }
+
+        .sidebar {
+            width: 290px;
+            background: #202024;
+            border-right: 1px solid #323238;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 14px;
+            border-bottom: 1px solid #323238;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .search-box {
+            padding: 10px 14px;
+            border-bottom: 1px solid #323238;
+        }
+
+        .search-input {
+            width: 100%;
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            color: #fff;
+            padding: 7px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .btn {
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            padding: 7px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background: #3f3f46;
+        }
+
+        /* [M] Nút phụ cho Nhập/Xuất Markdown và Preview */
+        .btn-secondary:hover {
+            background: #52525b;
+        }
+
+        /* [M] */
+        .btn-danger {
+            background: #dc2626;
+        }
+
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+
+        .note-list {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .note-item {
+            padding: 12px 14px;
+            border-bottom: 1px solid #2b2b30;
+            cursor: pointer;
+        }
+
+        .note-item:hover,
+        .note-item.active {
+            background: #2e2e36;
+        }
+
+        .note-item-title {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .note-item-preview {
+            font-size: 12px;
+            color: #a1a1aa;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .note-tag-badge {
+            display: inline-block;
+            margin-top: 5px;
+            background: #1e3a8a;
+            color: #93c5fd;
+            font-size: 11px;
+            padding: 2px 7px;
+            border-radius: 4px;
+        }
+
+        .editor {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+            gap: 12px;
+        }
+
+        .editor-top {
+            display: flex;
+            gap: 10px;
+        }
+
+        .title-input {
+            flex: 1;
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            color: #fff;
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .tag-input {
+            width: 160px;
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            color: #93c5fd;
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .content-input {
+            flex: 1;
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            color: #e4e4e7;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            line-height: 1.6;
+            resize: none;
+        }
+
+        .preview-box {
+            flex: 1;
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            color: #e4e4e7;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-y: auto;
+            line-height: 1.7;
+            display: none;
+        }
+
+        /* [M] Khung hiển thị bản xem trước Markdown */
+        .preview-box h1,
+        .preview-box h2,
+        .preview-box h3 {
+            margin: 10px 0 6px;
+            color: #93c5fd;
+        }
+
+        /* [M] */
+        .preview-box code {
+            background: #18181b;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+            color: #fbbf24;
+        }
+
+        /* [M] */
+        .preview-box pre {
+            background: #18181b;
+            padding: 10px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 8px 0;
+        }
+
+        /* [M] */
+        .preview-box ul {
+            padding-left: 20px;
+            margin: 6px 0;
+        }
+
+        /* [M] */
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status {
+            font-size: 12px;
+            color: #4ade80;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <strong>SQLite Notes</strong>
+            <div style="display: flex; gap: 6px;">
+                <button class="btn btn-secondary" onclick="triggerImportMd()">Nhap .md</button>
+                <!-- [M] Mở hộp thoại chọn file .md -->
+                <button class="btn" onclick="newNote()">+ Moi</button>
+            </div>
+        </div>
+        <div class="search-box">
+            <input class="search-input" id="searchInput" placeholder="Tim tieu de, noi dung, tag..."
+                oninput="loadNotes()" />
+        </div>
+        <div class="note-list" id="noteList"></div>
+        <input type="file" id="mdFileInput" accept=".md,.txt" style="display: none;" onchange="handleImportMd(event)" />
+        <!-- [M] Input ẩn nạp file Markdown -->
+    </div>
+
+    <div class="editor">
+        <div class="editor-top">
+            <input class="title-input" id="noteTitle" placeholder="Tieu de ghi chu..." />
+            <input class="tag-input" id="noteTag" placeholder="#tag (vd: rust)" />
+            <button class="btn btn-secondary" id="previewBtn" onclick="togglePreview()">Xem truoc MD</button>
+            <!-- [M] Chuyển đổi Soạn thảo / Xem trước -->
+        </div>
+        <textarea class="content-input" id="noteContent"
+            placeholder="Nhap noi dung Markdown (# Tieu de, **dam**, `code`, - danh sach)..."></textarea>
+        <div class="preview-box" id="previewBox"></div> <!-- [M] Vùng render HTML từ Markdown -->
+        <div class="toolbar">
+            <span class="status" id="statusText">San sang (Ctrl+S: Luu | Ctrl+N: Moi)</span>
+            <div style="display: flex; gap: 8px;">
+                <button class="btn btn-secondary" onclick="exportCurrentMd()">Xuat .md</button>
+                <!-- [M] Xuất ghi chú hiện tại qua Rust -->
+                <button class="btn btn-danger" onclick="deleteCurrentNote()">Xoa</button>
+                <button class="btn" onclick="saveCurrentNote()">Luu ghi chu</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const { invoke } = window.__TAURI__.core;
+        let notes = [];
+        let currentId = null;
+        let isPreview = false; // [M] Trạng thái đang bật xem trước Markdown hay đang soạn thảo
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+
+        function renderMarkdown(raw) { // [M] Chuyển cú pháp Markdown cơ bản sang HTML an toàn
+            let html = escapeHtml(raw);
+            html = html.replace(/```([\s\S]*?)```/g, "<pre><code>$1</code></pre>");
+            html = html.replace(/^### (.*)$/gm, "<h3>$1</h3>");
+            html = html.replace(/^## (.*)$/gm, "<h2>$1</h2>");
+            html = html.replace(/^# (.*)$/gm, "<h1>$1</h1>");
+            html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+            html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
+            html = html.replace(/^- (.*)$/gm, "<li>$1</li>");
+            html = html.replace(/(<li>.*<\/li>\n?)+/g, "<ul>$&</ul>");
+            return html.replace(/\n/g, "<br>");
+        }
+
+        function togglePreview(forceState = null) { // [M] Bật/tắt chế độ xem trước Markdown
+            isPreview = forceState !== null ? forceState : !isPreview;
+            const textarea = document.getElementById("noteContent");
+            const preview = document.getElementById("previewBox");
+            const btn = document.getElementById("previewBtn");
+
+            if (isPreview) {
+                preview.innerHTML = renderMarkdown(textarea.value);
+                textarea.style.display = "none";
+                preview.style.display = "block";
+                btn.textContent = "Quay lai sua";
+            } else {
+                preview.style.display = "none";
+                textarea.style.display = "block";
+                btn.textContent = "Xem truoc MD";
+            }
+        }
+
+        function setStatus(msg, isError = false) {
+            const el = document.getElementById("statusText");
+            el.textContent = msg;
+            el.style.color = isError ? "#f87171" : "#4ade80";
+        }
+
+        function renderList() {
+            const listEl = document.getElementById("noteList");
+            listEl.innerHTML = "";
+            notes.forEach((n) => {
+                const div = document.createElement("div");
+                div.className = "note-item" + (n.id === currentId ? " active" : "");
+                const tagHtml = n.tag ? `<span class="note-tag-badge">#${escapeHtml(n.tag)}</span>` : "";
+                div.innerHTML = `
+          <div class="note-item-title">${escapeHtml(n.title || "Khong tieu de")}</div>
+          <div class="note-item-preview">${escapeHtml(n.content || "(Trong)")}</div>
+          ${tagHtml}
+        `;
+                div.onclick = () => selectNote(n.id);
+                listEl.appendChild(div);
+            });
+        }
+
+        function selectNote(id) {
+            const note = notes.find((n) => n.id === id);
+            if (!note) return;
+            currentId = note.id;
+            document.getElementById("noteTitle").value = note.title;
+            document.getElementById("noteTag").value = note.tag || "";
+            document.getElementById("noteContent").value = note.content;
+            if (isPreview) { // [M] Cập nhật lại khung preview nếu đang ở chế độ xem trước
+                document.getElementById("previewBox").innerHTML = renderMarkdown(note.content);
+            }
+            renderList();
+        }
+
+        function newNote() {
+            currentId = null;
+            togglePreview(false); // [M] Luôn chuyển về khung soạn thảo khi tạo ghi chú mới
+            document.getElementById("noteTitle").value = "";
+            document.getElementById("noteTag").value = "";
+            document.getElementById("noteContent").value = "";
+            document.getElementById("noteTitle").focus();
+            renderList();
+            setStatus("Dang soan ghi chu moi");
+        }
+
+        async function loadNotes() {
+            const query = document.getElementById("searchInput").value;
+            try {
+                notes = await invoke("get_notes", { query });
+                renderList();
+                if (notes.length > 0 && currentId === null && !query) {
+                    selectNote(notes[0].id);
+                }
+            } catch (err) {
+                setStatus("Loi tai ghi chu: " + err, true);
+            }
+        }
+
+        async function saveCurrentNote() {
+            const title = document.getElementById("noteTitle").value;
+            const tag = document.getElementById("noteTag").value;
+            const content = document.getElementById("noteContent").value;
+            try {
+                const saved = await invoke("save_note", { id: currentId, title, content, tag });
+                currentId = saved.id;
+                await loadNotes();
+                setStatus("Da luu vao SQLite luc " + new Date().toLocaleTimeString());
+            } catch (err) {
+                setStatus("Loi luu: " + err, true);
+            }
+        }
+
+        async function deleteCurrentNote() {
+            if (currentId === null) return;
+            try {
+                await invoke("delete_note", { id: currentId });
+                currentId = null;
+                document.getElementById("noteTitle").value = "";
+                document.getElementById("noteTag").value = "";
+                document.getElementById("noteContent").value = "";
+                await loadNotes();
+                setStatus("Da xoa ghi chu khoi SQLite");
+            } catch (err) {
+                setStatus("Loi xoa: " + err, true);
+            }
+        }
+
+        async function exportCurrentMd() { // [M] Gọi backend Rust xuất ghi chú hiện tại ra thư mục exports/
+            if (currentId === null) {
+                setStatus("Hay luu ghi chu truoc khi xuat .md!", true);
+                return;
+            }
+            try {
+                const outPath = await invoke("export_markdown", { id: currentId });
+                setStatus("Da xuat file: " + outPath);
+            } catch (err) {
+                setStatus("Loi xuat .md: " + err, true);
+            }
+        }
+
+        function triggerImportMd() { // [M] Kích hoạt hộp thoại chọn file Markdown
+            document.getElementById("mdFileInput").click();
+        }
+
+        async function handleImportMd(event) { // [M] Đọc file .md được chọn và lưu thẳng vào SQLite
+            const file = event.target.files[0];
+            if (!file) return;
+            const text = await file.text();
+            const lines = text.split(/\r?\n/);
+            let title = file.name.replace(/\.(md|txt)$/i, "");
+            let content = text;
+
+            if (lines[0] && lines[0].startsWith("# ")) {
+                title = lines[0].slice(2).trim();
+                content = lines.slice(1).join("\n").trimStart();
+            }
+
+            try {
+                const saved = await invoke("save_note", { id: null, title, content, tag: "markdown" });
+                currentId = saved.id;
+                await loadNotes();
+                selectNote(saved.id);
+                setStatus("Da nhap file: " + file.name);
+            } catch (err) {
+                setStatus("Loi nhap .md: " + err, true);
+            } finally {
+                event.target.value = "";
+            }
+        }
+
+        document.addEventListener("keydown", (e) => { // [M] Phím tắt Ctrl+S lưu nhanh, Ctrl+N tạo ghi chú mới
+            if (e.ctrlKey && e.key.toLowerCase() === "s") {
+                e.preventDefault();
+                saveCurrentNote();
+            } else if (e.ctrlKey && e.key.toLowerCase() === "n") {
+                e.preventDefault();
+                newNote();
+            }
+        });
+
+        loadNotes();
+    </script>
+</body>
+
+</html>

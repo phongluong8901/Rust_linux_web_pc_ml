@@ -1,0 +1,10 @@
+[package]
+name = "net-sniffer"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Networking_WinSock", # API WinSock2: WSAStartup, WSASocketW, bind, WSAIoctl (SIO_RCVALL), recv
+    "Win32_System_IO",          # [M] Bật để sử dụng WSAIoctl
+] }

@@ -1,0 +1,8 @@
+[package]
+name = "lan-drop"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+eframe = "0.29"     # Cửa sổ Desktop GUI (egui)
+rfd = "0.15"        # Hộp thoại chọn file chuẩn Windows

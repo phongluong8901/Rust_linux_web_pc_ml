@@ -1,0 +1,13 @@
+[package]
+name = "tauri-note-app"
+version = "0.1.0"
+edition = "2024"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] } # Nhúng cấu hình tauri.conf.json & capabilities lúc biên dịch
+
+[dependencies]
+tauri = { version = "2", features = [] }       # Lõi Desktop WebView2 chính chủ Tauri v2
+serde = { version = "1", features = ["derive"] } # Chuyển đổi dữ liệu struct Rust <-> JSON
+serde_json = "1"                               # Đọc/ghi file notes.json
+rusqlite = { version = "0.32", features = ["bundled"] } # [M] Nhúng sẵn engine SQLite C vào binary, không cần cài DLL ngoài

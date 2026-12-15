@@ -1,0 +1,9 @@
+[package]
+name = "mini-audio-player"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+eframe = "0.29"     # Cửa sổ Desktop GUI (egui)
+rodio = "0.19"      # Giải mã và phát nhạc MP3, WAV, FLAC, OGG trực tiếp ra loa
+rfd = "0.15"        # Hộp thoại chọn file chuẩn Windows

@@ -1,0 +1,7 @@
+# Danh sach ten mien quang cao / tracking (moi dong 1 ten mien, tu dong chan ca subdomain)
+doubleclick.net
+googleadservices.com
+googlesyndication.com
+analytics.google.com
+ads.tiktok.com
+tracking.example.com

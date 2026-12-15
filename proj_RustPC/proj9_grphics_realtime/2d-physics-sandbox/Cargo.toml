@@ -1,0 +1,7 @@
+[package]
+name = "physics-sandbox-2d"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+macroquad = "0.4" # Engine đồ họa 2D/3D gọn nhẹ trên OpenGL, tích hợp sẵn vector toán học (glam) và random

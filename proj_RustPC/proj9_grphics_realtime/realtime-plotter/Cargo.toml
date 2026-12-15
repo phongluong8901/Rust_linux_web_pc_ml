@@ -1,0 +1,9 @@
+[package]
+name = "realtime-plotter"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+eframe = "0.29"    # Framework cửa sổ Desktop & render đồ họa GPU (OpenGL/glow) 60fps
+egui_plot = "0.29" # Widget vẽ biểu đồ tương tác (zoom, pan, lưới tọa độ) đồng bộ phiên bản với eframe
+sysinfo = "0.33"   # [M] Đọc thông số CPU (%) và RAM (%) thời gian thực của hệ thống

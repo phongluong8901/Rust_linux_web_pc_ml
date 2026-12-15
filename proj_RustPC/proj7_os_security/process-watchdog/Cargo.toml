@@ -1,0 +1,13 @@
+[package]
+name = "process-watchdog"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+sysinfo = "0.33"    # Đọc danh sách tiến trình, mức chiếm dụng RAM (bytes) và CPU (%)
+serde = { version = "1", features = ["derive"] } # [M] Tự động sinh code parse/serialize cấu hình JSON
+serde_json = "1"                                  # [M] Đọc và xuất file cấu hình watchdog.json
+windows = { version = "0.58", features = [
+    "Win32_Foundation",       # [M] Kiểu HANDLE và hàm CloseHandle giải phóng tài nguyên kernel
+    "Win32_System_Threading", # [M] API Win32 OpenProcess, TerminateProcess và quyền PROCESS_TERMINATE
+] }

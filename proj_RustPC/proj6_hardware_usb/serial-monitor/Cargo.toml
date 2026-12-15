@@ -1,0 +1,9 @@
+[package]
+name = "serial-monitor"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+serialport = "4"    # Giao tiếp cổng COM/UART đa nền tảng (Windows COMx, Linux /dev/ttyUSBx)
+ratatui = "0.29"    # [M] Dựng giao diện TUI (List, Paragraph, Layout)
+crossterm = "0.28"  # [M] Quản lý Raw Mode, Alternate Screen & bắt phím bấm

@@ -1,1 +1,35 @@
-﻿target/
+﻿# Rust build
+target/
+**/*.rs.bk
+
+# AI Models & ONNX Runtime SDK
+*.onnx
+*.pt
+*.pth
+*.safetensors
+onnxruntime-*/
+
+# Prebuilt binaries & archives
+*.dll
+*.pdb
+*.lib
+*.so
+*.dylib
+*.exe
+*.zip
+*.tar.gz
+
+# Local databases, logs & secrets
+*.db
+*.sqlite
+*.sqlite3
+*.log
+.env
+.env.*
+
+# Generated test outputs (tùy chọn)
+preprocessed_*.jpg
+
+# Frontend / Tauri (nếu sau này có)
+node_modules/
+dist/

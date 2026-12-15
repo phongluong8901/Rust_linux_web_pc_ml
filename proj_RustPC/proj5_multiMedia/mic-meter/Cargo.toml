@@ -1,0 +1,10 @@
+[package]
+name = "mic-meter"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+cpal = "0.15"       # Giao tiếp trực tiếp với card âm thanh OS (WASAPI trên Windows, ALSA trên Linux)
+ratatui = "0.29"    # [M] Dựng giao diện TUI (Gauge, Sparkline, Layout)
+crossterm = "0.28"  # [M] Quản lý màn hình thay thế (Alternate Screen) & bắt phím bấm
+hound = "3.5"       # [M] Ghi âm trực tiếp ra file .wav chuẩn PCM

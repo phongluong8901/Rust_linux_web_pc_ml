@@ -1,0 +1,13 @@
+[package]
+name = "cdp-inspector"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }   # Runtime bất đồng bộ chạy HTTP và WebSocket
+reqwest = { version = "0.12", features = ["json"] } # Gọi API HTTP lấy danh sách tab đang mở trên cổng 9222
+tokio-tungstenite = "0.24"                       # Kết nối WebSocket trực tiếp tới Chrome DevTools Protocol
+futures-util = "0.3"                             # Cung cấp trait SinkExt/StreamExt để gửi và nhận frame WebSocket
+serde = { version = "1", features = ["derive"] } # Ánh xạ JSON gói tin CDP sang struct Rust
+serde_json = "1"                                 # Đóng gói và phân tích lệnh/phản hồi JSON của CDP
+base64 = "0.22" # [M] Giải mã chuỗi ảnh PNG base64 từ lệnh CDP Page.captureScreenshot

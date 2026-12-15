@@ -1,0 +1,8 @@
+[package]
+name = "ble-scanner"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+btleplug = "0.11"                                # Giao tiếp Bluetooth Low Energy (WinRT trên Windows, BlueZ trên Linux)
+tokio = { version = "1", features = ["full"] }   # Runtime bất đồng bộ cho btleplug

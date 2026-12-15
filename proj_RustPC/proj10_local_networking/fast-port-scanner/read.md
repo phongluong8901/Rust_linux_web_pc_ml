@@ -1,0 +1,5 @@
+Sang Project 3 (project cuối của Nhóm 10 — RustPC Local Networking): fast-port-scanner (tokio) — công cụ quét hàng nghìn cổng TCP đồng thời trong vài giây bằng async concurrency, dùng Semaphore kiểm soát giới hạn kết nối để tránh quá tải socket trên Windows.
+Lộ trình 3 bước cho fast-port-scanner:
+Bước 1: Quét dải cổng TCP bất đồng bộ trên 1 địa chỉ IP/Hostname bằng tokio::net::TcpStream + Semaphore + timeout, hiển thị tiến độ và ánh xạ tên dịch vụ phổ biến (SSH, HTTP, SMB, RDP, MySQL, PostgreSQL, Redis...).
+Bước 2: Bổ sung Banner Grabbing (tự đọc chuỗi chào từ SSH/FTP/SMTP hoặc gửi HEAD / HTTP/1.0 lấy header Server:) để nhận diện phiên bản dịch vụ đang chạy trên từng cổng mở.
+Bước 3: Mở rộng sang quét toàn bộ mạng LAN theo dải /24 (ví dụ 192.168.1.0/24) để phát hiện các thiết bị đang bật cùng cổng dịch vụ mở, kèm xuất báo cáo ra file JSON.

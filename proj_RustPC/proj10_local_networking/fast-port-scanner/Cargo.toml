@@ -1,0 +1,7 @@
+[package]
+name = "fast-port-scanner"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] } # Runtime bất đồng bộ, TcpStream, Semaphore và timeout

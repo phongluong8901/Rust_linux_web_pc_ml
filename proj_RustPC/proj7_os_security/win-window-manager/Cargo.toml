@@ -1,0 +1,11 @@
+[package]
+name = "win-window-manager"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Foundation",                # Các kiểu cơ bản: HWND, BOOL, LPARAM, RECT
+    "Win32_UI_WindowsAndMessaging",    # API quản lý cửa sổ: EnumWindows, GetWindowTextW, GetWindowRect...
+    "Win32_UI_Input_KeyboardAndMouse", # [M] Thêm API RegisterHotKey, UnregisterHotKey & mã phím ảo (VK_*)
+] }

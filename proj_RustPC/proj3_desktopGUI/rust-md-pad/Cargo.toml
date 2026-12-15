@@ -1,0 +1,8 @@
+[package]
+name = "rust-md-pad"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+eframe = "0.29"     # Framework chạy cửa sổ Desktop GUI (tích hợp sẵn egui)
+rfd = "0.15"        # [M] Hộp thoại Open / Save file native của Windows

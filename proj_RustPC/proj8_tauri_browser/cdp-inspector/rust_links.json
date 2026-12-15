@@ -1,0 +1,217 @@
+{
+  "count": 35,
+  "items": [
+    {
+      "href": "/",
+      "index": 0,
+      "tag": "a",
+      "text": ""
+    },
+    {
+      "href": "/tools/install",
+      "index": 1,
+      "tag": "a",
+      "text": "Install"
+    },
+    {
+      "href": "/learn",
+      "index": 2,
+      "tag": "a",
+      "text": "Learn"
+    },
+    {
+      "href": "https://play.rust-lang.org/",
+      "index": 3,
+      "tag": "a",
+      "text": "Playground"
+    },
+    {
+      "href": "/tools",
+      "index": 4,
+      "tag": "a",
+      "text": "Tools"
+    },
+    {
+      "href": "/governance",
+      "index": 5,
+      "tag": "a",
+      "text": "Governance"
+    },
+    {
+      "href": "/funding",
+      "index": 6,
+      "tag": "a",
+      "text": "Funding"
+    },
+    {
+      "href": "/community",
+      "index": 7,
+      "tag": "a",
+      "text": "Community"
+    },
+    {
+      "href": "https://blog.rust-lang.org/",
+      "index": 8,
+      "tag": "a",
+      "text": "Blog"
+    },
+    {
+      "href": "/learn/get-started",
+      "index": 9,
+      "tag": "a",
+      "text": "GET STARTED"
+    },
+    {
+      "href": "https://blog.rust-lang.org/releases/latest",
+      "index": 10,
+      "tag": "a",
+      "text": "Version 1.100.1"
+    },
+    {
+      "href": "https://blog.rust-lang.org/2018/03/12/roadmap.html",
+      "index": 11,
+      "tag": "a",
+      "text": "the 2018 roadmap"
+    },
+    {
+      "href": "/what/cli",
+      "index": 12,
+      "tag": "a",
+      "text": "BUILDING TOOLS"
+    },
+    {
+      "href": "/what/wasm",
+      "index": 13,
+      "tag": "a",
+      "text": "WRITING WEB APPS"
+    },
+    {
+      "href": "/what/networking",
+      "index": 14,
+      "tag": "a",
+      "text": "WORKING ON SERVERS"
+    },
+    {
+      "href": "/what/embedded",
+      "index": 15,
+      "tag": "a",
+      "text": "STARTING WITH EMBEDDED"
+    },
+    {
+      "href": "learn",
+      "index": 16,
+      "tag": "a",
+      "text": "READ THE BOOK"
+    },
+    {
+      "href": "https://www.youtube.com/channel/UCaYhcUwRBNscFNUKTjgPFiA",
+      "index": 17,
+      "tag": "a",
+      "text": "WATCH THE VIDEOS"
+    },
+    {
+      "href": "https://rustc-dev-guide.rust-lang.org/getting-started.html",
+      "index": 18,
+      "tag": "a",
+      "text": "READ CONTRIBUTION GUIDE"
+    },
+    {
+      "href": "https://thanks.rust-lang.org/",
+      "index": 19,
+      "tag": "a",
+      "text": "SEE INDIVIDUAL CONTRIBUTORS"
+    },
+    {
+      "href": "https://foundation.rust-lang.org/members",
+      "index": 20,
+      "tag": "a",
+      "text": "SEE FOUNDATION MEMBERS"
+    },
+    {
+      "href": "/learn",
+      "index": 21,
+      "tag": "a",
+      "text": "Documentation"
+    },
+    {
+      "href": "http://forge.rust-lang.org",
+      "index": 22,
+      "tag": "a",
+      "text": "Rust Forge (Contributor Documentation)"
+    },
+    {
+      "href": "https://users.rust-lang.org",
+      "index": 23,
+      "tag": "a",
+      "text": "Ask a Question on the Users Forum"
+    },
+    {
+      "href": "/policies/code-of-conduct",
+      "index": 24,
+      "tag": "a",
+      "text": "Code of Conduct"
+    },
+    {
+      "href": "/policies/licenses",
+      "index": 25,
+      "tag": "a",
+      "text": "Licenses"
+    },
+    {
+      "href": "https://foundation.rust-lang.org/policies/logo-policy-and-media-guide/",
+      "index": 26,
+      "tag": "a",
+      "text": "Logo Policy and Media Guide"
+    },
+    {
+      "href": "/policies/security",
+      "index": 27,
+      "tag": "a",
+      "text": "Security Disclosures"
+    },
+    {
+      "href": "https://foundation.rust-lang.org/policies/privacy-policy/",
+      "index": 28,
+      "tag": "a",
+      "text": "Privacy Notice"
+    },
+    {
+      "href": "/policies",
+      "index": 29,
+      "tag": "a",
+      "text": "All Policies"
+    },
+    {
+      "href": "https://social.rust-lang.org/@rust",
+      "index": 30,
+      "tag": "a",
+      "text": ""
+    },
+    {
+      "href": "https://bsky.app/profile/rust-lang.org",
+      "index": 31,
+      "tag": "a",
+      "text": ""
+    },
+    {
+      "href": "https://www.youtube.com/channel/UCaYhcUwRBNscFNUKTjgPFiA",
+      "index": 32,
+      "tag": "a",
+      "text": ""
+    },
+    {
+      "href": "https://github.com/rust-lang",
+      "index": 33,
+      "tag": "a",
+      "text": ""
+    },
+    {
+      "href": "https://github.com/rust-lang/www.rust-lang.org/issues/new/choose",
+      "index": 34,
+      "tag": "a",
+      "text": "File an issue!"
+    }
+  ],
+  "selector": "a[href]",
+  "url": "https://www.rust-lang.org"
+}

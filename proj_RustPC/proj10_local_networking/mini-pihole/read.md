@@ -1,0 +1,5 @@
+Sang Nhóm 10 (RustPC — Mạng Tầng thấp, Bắt gói tin & Chặn quảng cáo) với Project 1: mini-pihole (tokio + UDP/DNS) — máy chủ DNS cục bộ viết từ tầng gói tin nhị phân UDP bằng Rust, tự động lọc tên miền quảng cáo/tracking và chuyển tiếp các truy vấn sạch lên Cloudflare (1.1.1.1:53).
+Lộ trình 3 bước cho mini-pihole:
+Bước 1: Dựng DNS Proxy bất đồng bộ qua UDP (tokio::net::UdpSocket), tự phân tích cấu trúc nhị phân của gói tin DNS (Header 12 byte + nhãn tên miền QNAME + loại bản ghi QTYPE) và chuyển tiếp song song các truy vấn lên 1.1.1.1:53.
+Bước 2: Nạp danh sách tên miền quảng cáo/tracking từ file blocklist.txt (hỗ trợ chặn cả tên miền gốc lẫn toàn bộ subdomain con), tự đóng gói gói tin phản hồi DNS nhị phân trả về IP rỗng 0.0.0.0 (IPv4 A) hoặc :: (IPv6 AAAA) để triệt tiêu quảng cáo ngay tại máy.
+Bước 3: Tích hợp bộ nhớ đệm DNS Cache kèm thời gian sống (TTL) trong RAM để phản hồi các truy vấn lặp lại dưới 1ms, kèm bộ đếm thống kê tỷ lệ chặn quảng cáo theo thời gian thực.

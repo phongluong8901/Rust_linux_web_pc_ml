@@ -32,7 +32,7 @@ Kết hợp toàn bộ kiến thức mạng (WebSocket/TCP) với điều khiể
 
 pc-remote-agent (tokio + axum + xcap + enigo + sysinfo): Chạy 1 agent nhẹ trên PC, mở giao diện điều khiển từ trình duyệt hoặc điện thoại để xem ảnh màn hình live, theo dõi CPU/RAM, chạy lệnh hệ thống và điều khiển chuột/bàn phím từ xa.
 
-- hóm 5: Âm thanh, Webcam & Đa phương tiện (Multimedia I/O)
+- Nhóm 5: Âm thanh, Webcam & Đa phương tiện (Multimedia I/O)
 Tương tác trực tiếp với card âm thanh, micro và camera trên PC ở độ trễ cực thấp.
 
 mic-meter (cpal + ratatui): Thu âm trực tiếp từ micro theo thời gian thực, tính biên độ âm thanh (dB) và vẽ sóng âm / thanh VU-meter sống động ngay trên Terminal.

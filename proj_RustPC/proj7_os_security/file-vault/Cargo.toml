@@ -1,0 +1,9 @@
+[package]
+name = "file-vault"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+aes-gcm = "0.10"    # Thuật toán mã hóa xác thực AEAD chuẩn AES-256-GCM
+argon2 = "0.5"      # Thuật toán dẫn xuất khóa (KDF) Argon2id chống dò mật khẩu
+rpassword = "7"     # Đọc mật khẩu từ bàn phím mà không hiện ký tự lên màn hình

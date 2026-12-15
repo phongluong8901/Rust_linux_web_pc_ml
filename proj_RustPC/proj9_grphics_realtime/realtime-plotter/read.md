@@ -1,0 +1,5 @@
+Sang Nhóm 9 (RustPC — Đồ họa, Mô phỏng & Công cụ Trực quan) với Project 1: realtime-plotter (eframe + egui_plot) — công cụ vẽ đồ thị thời gian thực 60fps tăng tốc bằng GPU của PC.
+Lộ trình 3 bước cho realtime-plotter:
+Bước 1: Dựng cửa sổ đồ họa GPU 60fps bằng eframe + egui_plot, vẽ tín hiệu sóng thời gian thực với bộ đệm trượt (VecDeque), hỗ trợ zoom cuộn chuột, kéo thả trục tọa độ, tạm dừng (Pause/Resume) và chỉnh tần số/biên độ nhiễu trực tiếp trên UI.
+Bước 2: Mở rộng sang đa kênh tín hiệu (Multi-channel) kết hợp đọc trực tiếp thông số hệ thống thật (CPU %, RAM % qua sysinfo) song song với sóng cảm biến, có nút bật/tắt từng kênh và hiển thị bộ đếm FPS thực tế.
+Bước 3: Mở cổng UDP Socket (127.0.0.1:9500) trên luồng nền (std::thread + mpsc) để nhận luồng dữ liệu cảm biến/log thời gian thực từ bất kỳ script hoặc vi điều khiển nào gửi tới, kèm nút xuất dữ liệu ra file .csv.
