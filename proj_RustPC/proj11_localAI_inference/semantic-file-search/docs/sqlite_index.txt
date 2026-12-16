@@ -1,0 +1,3 @@
+SQLite luu toan bo co so du lieu trong mot file duy nhat tren dia.
+
+Khi ket hop voi vector embedding, ta co the luu mang float32 duoi dang BLOB va tinh cosine similarity de tim tai lieu theo ngu nghia.

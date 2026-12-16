@@ -1,0 +1,12 @@
+[package]
+name = "mini-rsync"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Băm từng khối 4KB siêu nhanh để phát hiện chính xác phần thay đổi
+blake3 = "1.5"
+# Duyệt đệ quy toàn bộ file trong thư mục nguồn
+walkdir = "2.5"
+# [M] Runtime bất đồng bộ cho TCP Server/Client và xử lý nhiều kết nối đồng thời
+tokio = { version = "1", features = ["full"] }

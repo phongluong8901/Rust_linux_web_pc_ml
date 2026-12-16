@@ -1,0 +1,10 @@
+[package]
+name = "zero-copy-rpc"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Thư viện tuần tự hóa Zero-Copy Deserialization; bật "validation" để kiểm tra an toàn con trỏ mạng
+rkyv = { version = "0.7", features = ["validation"] }
+# Runtime bất đồng bộ và TCP socket
+tokio = { version = "1", features = ["full"] }

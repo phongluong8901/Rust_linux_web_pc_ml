@@ -1,0 +1,11 @@
+[package]
+name = "jsonrpc-ipc-server"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Runtime bất đồng bộ hỗ trợ stdin/stdout và Named Pipe / Unix Socket
+tokio = { version = "1", features = ["full"] }
+# Tuần tự hóa / giải tuần tự hóa chuẩn JSON-RPC 2.0
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

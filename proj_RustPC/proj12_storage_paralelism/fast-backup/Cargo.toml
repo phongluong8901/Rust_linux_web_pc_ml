@@ -1,0 +1,14 @@
+[package]
+name = "fast-backup"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Đóng gói nhiều file/thư mục thành 1 luồng archive chuẩn TAR
+tar = "0.4"
+# Nén Zstandard tốc độ cao, bật zstdmt để nén đa luồng trên nhiều nhân CPU
+zstd = { version = "0.13", features = ["zstdmt"] }
+# Duyệt cây thư mục và bỏ qua sớm các thư mục rác (filter_entry)
+walkdir = "2.5"
+# Gắn nhãn thời gian (YYYYMMDD_HHMMSS) tự động cho tên file backup
+chrono = "0.4"

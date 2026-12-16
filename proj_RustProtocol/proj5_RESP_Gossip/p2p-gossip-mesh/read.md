@@ -1,0 +1,5 @@
+Sang Project 3 (project cuối cùng của Nhóm 5 & toàn bộ lộ trình): p2p-gossip-mesh (libp2p) — xây dựng mạng ngang hàng P2P phi tập trung không cần máy chủ trung tâm: tự động tìm kiếm các node trong mạng LAN bằng mDNS, phát tán tin nhắn theo mô hình lưới Gossipsub, và định tuyến tra cứu dữ liệu phân tán bằng Kademlia DHT.
+Lộ trình 3 bước cho p2p-gossip-mesh:
+Bước 1: Dựng node libp2p với định danh mật mã Ed25519 (PeerId), tầng truyền tải TCP + Noise (mã hóa đầu-cuối) + Yamux (ghép kênh), kết hợp mDNS tự động phát hiện peer trong LAN và Gossipsub cho phép chat/gửi tin nhắn thời gian thực giữa các terminal.
+Bước 2: Tích hợp Kademlia DHT (kad::Behaviour) vào NetworkBehaviour để lưu trữ (PUT_VALUE) và truy xuất (GET_VALUE) cặp Key-Value phân tán trên toàn mạng P2P mà không cần biết node nào đang giữ dữ liệu.
+Bước 3: Thêm giao thức Identify + Ping để đo độ trễ RTT tới từng peer, xem danh sách peer đang kết nối (peers) và tự động bootstrap Kademlia ngay khi mDNS vừa tìm thấy peer mới.

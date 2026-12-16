@@ -1,0 +1,5 @@
+Sang Project 2 của Nhóm 4 (Giao thức IoT, Nhúng & Công nghiệp): coap-udp-server (tokio::net::UdpSocket) — tự viết giao thức CoAP (Constrained Application Protocol — RFC 7252) thuần Rust trên UDP (cổng chuẩn 5683), được thiết kế như "HTTP thu nhỏ" với header chỉ 4 byte dành cho vi điều khiển tiết kiệm năng lượng.
+Lộ trình 3 bước cho coap-udp-server:
+Bước 1: Xây dựng bộ mã hóa/giải mã khung nhị phân CoAP (Header 4 byte, Token, Option Delta Encoding cho Uri-Path, Payload Marker 0xFF), hiện thực GET /temp, GET /led, PUT /led hỗ trợ cả gói Confirmable (CON $\rightarrow$ ACK) và Non-confirmable (NON).
+Bước 2: Bổ sung cơ chế CoAP Observe (RFC 7641) (Option #6) — Server tự động đẩy dữ liệu cảm biến /temp định kỳ xuống các Client đang đăng ký theo dõi qua UDP.
+Bước 3: Thêm Retransmission (truyền lại gói CON khi quá thời gian chờ) phía Client và Deduplication (chống xử lý trùng Message ID) phía Server.

@@ -1,0 +1,8 @@
+[package]
+name = "modbus-tcp-gateway"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Runtime bất đồng bộ và TCP socket thuần
+tokio = { version = "1", features = ["full"] }

@@ -1,0 +1,5 @@
+Sang Project 2 của Nhóm 12 (Storage & Parallelism): mini-rsync (tokio + blake3) — công cụ đồng bộ thư mục theo cơ chế Delta Sync (chia file thành từng khối 4KB, băm blake3 để chỉ ghi/gửi đúng những khối thay đổi thay vì chép lại toàn bộ file lớn).
+Lộ trình 3 bước cho mini-rsync:
+Bước 1: Đồng bộ cục bộ giữa 2 thư mục (src → dst) theo cơ chế Block-level Delta Sync bằng blake3: chia file thành các khối 4KB, so sánh mã băm từng khối và chỉ ghi đè đúng các khối khác biệt.
+Bước 2: Chuyển sang đồng bộ bất đồng bộ đa luồng (tokio) trên toàn bộ cây thư mục, kiểm soát đồng thời bằng Semaphore và bổ sung cờ --delete xóa file thừa ở thư mục đích.
+Bước 3: Mở rộng sang mô hình Client–Server qua TCP (tokio::net) để đồng bộ delta thực sự giữa 2 máy trong mạng LAN (Client gửi chữ ký block, Server chỉ trả về các block bị thay đổi).

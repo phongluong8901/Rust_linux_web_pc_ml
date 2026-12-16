@@ -33,3 +33,6 @@ preprocessed_*.jpg
 # Frontend / Tauri (nếu sau này có)
 node_modules/
 dist/
+
+*.bin
+*.bin

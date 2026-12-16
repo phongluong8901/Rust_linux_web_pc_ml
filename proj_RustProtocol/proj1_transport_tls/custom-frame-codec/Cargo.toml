@@ -1,0 +1,15 @@
+[package]
+name = "custom-frame-codec"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Runtime bất đồng bộ (dùng sẵn cho Bước 2 & 3)
+tokio = { version = "1", features = ["full"] }
+# Cung cấp trait Encoder / Decoder để biến luồng byte TCP thành luồng Frame
+tokio-util = { version = "0.7", features = ["codec"] }
+# Bộ đệm byte hiệu năng cao (Bytes, BytesMut, Buf, BufMut) tránh copy thừa
+bytes = "1"
+# Tính mã kiểm tra toàn vẹn CRC32 siêu nhanh (tối ưu SIMD)
+crc32fast = "1.4"
+futures-util = { version = "0.3", features = ["sink"] } # [M] Cung cấp SinkExt (send) và StreamExt (next) cho Framed

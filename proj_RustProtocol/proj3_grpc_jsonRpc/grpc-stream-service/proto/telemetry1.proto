@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package telemetry;
+
+// Dịch vụ giám sát hệ thống minh họa các kiểu gọi gRPC
+service TelemetryService {
+  // 1. Unary RPC: 1 Request -> 1 Response (giống gọi hàm từ xa thông thường)
+  rpc GetStatus (StatusRequest) returns (StatusReply);
+
+  // 2. Server Streaming RPC: 1 Request -> Luồng nhiều Response đẩy liên tục
+  rpc StreamMetrics (MetricsRequest) returns (stream MetricPoint);
+}
+
+message StatusRequest {
+  string node_id = 1;
+}
+
+message StatusReply {
+  string node_id = 1;
+  bool healthy = 2;
+  string message = 3;
+}
+
+message MetricsRequest {
+  string node_id = 1;
+  uint32 count = 2; // Số lượng điểm dữ liệu muốn Server đẩy về
+}
+
+message MetricPoint {
+  uint32 seq = 1;
+  float cpu_percent = 2;
+  float temp_c = 3;
+}

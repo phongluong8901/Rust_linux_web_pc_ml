@@ -1,0 +1,13 @@
+[package]
+name = "mini-raft-kv"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Runtime bất đồng bộ và TCP socket cho giao tiếp giữa các node Raft
+tokio = { version = "1", features = ["full"] }
+# Tuần tự hóa các gói RPC Raft (RequestVote, AppendEntries)
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Sinh Election Timeout ngẫu nhiên để tránh chia phiếu (Split Vote)
+rand = "0.8"

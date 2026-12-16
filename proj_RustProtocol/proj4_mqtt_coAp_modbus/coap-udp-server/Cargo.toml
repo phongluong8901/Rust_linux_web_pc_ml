@@ -1,0 +1,8 @@
+[package]
+name = "coap-udp-server"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Runtime bất đồng bộ và UdpSocket thuần (không cần crate CoAP ngoài)
+tokio = { version = "1", features = ["full"] }

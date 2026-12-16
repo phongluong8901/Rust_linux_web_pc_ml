@@ -1,0 +1,23 @@
+[package]
+name = "p2p-gossip-mesh"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Bộ khung P2P chuẩn công nghiệp (dùng bởi IPFS, Ethereum, Filecoin)
+libp2p = { version = "0.54", features = [
+    "tokio",
+    "tcp",
+    "noise",
+    "yamux",
+    "mdns",
+    "gossipsub",
+    "kad",
+    "identify",
+    "ping",
+    "macros",
+] }
+# Runtime bất đồng bộ và đọc lệnh từ bàn phím (stdin)
+tokio = { version = "1", features = ["full"] }
+# StreamExt để điều khiển vòng lặp sự kiện Swarm
+futures = "0.3"

@@ -1,0 +1,58 @@
+syntax = "proto3";
+
+package telemetry;
+
+service TelemetryService {
+  // 1. Unary RPC
+  rpc GetStatus (StatusRequest) returns (StatusReply);
+
+  // 2. Server Streaming RPC
+  rpc StreamMetrics (MetricsRequest) returns (stream MetricPoint);
+
+  // 3. [M] Client Streaming RPC: Client đẩy luồng nhiều MetricPoint -> Server trả 1 bản tổng kết
+  rpc UploadTelemetry (stream MetricPoint) returns (UploadSummary);
+
+  // 4. [M] Bidirectional Streaming RPC: Client gửi lệnh & Server phản hồi song công 2 chiều
+  rpc LiveControl (stream ControlCommand) returns (stream ControlAck);
+}
+
+message StatusRequest {
+  string node_id = 1;
+}
+
+message StatusReply {
+  string node_id = 1;
+  bool healthy = 2;
+  string message = 3;
+}
+
+message MetricsRequest {
+  string node_id = 1;
+  uint32 count = 2;
+}
+
+message MetricPoint {
+  uint32 seq = 1;
+  float cpu_percent = 2;
+  float temp_c = 3;
+}
+
+// [M] Kết quả tổng hợp cho Client Streaming RPC
+message UploadSummary {
+  uint32 total_points = 1;
+  float avg_cpu = 2;
+  float max_temp = 3;
+}
+
+// [M] Lệnh điều khiển Client gửi lên trong Bidirectional Streaming
+message ControlCommand {
+  string cmd = 1;
+  string arg = 2;
+}
+
+// [M] Phản hồi tức thì từ Server cho từng lệnh điều khiển
+message ControlAck {
+  string cmd = 1;
+  bool ok = 2;
+  string detail = 3;
+}

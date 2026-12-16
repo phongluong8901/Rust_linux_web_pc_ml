@@ -1,0 +1,5 @@
+Sang Project 3 (project cuối của Nhóm 3 — RPC & Tuần tự hóa Hiệu năng cao): zero-copy-rpc (rkyv + tokio) — xây dựng giao thức RPC nhị phân dùng Zero-Copy Deserialization, cho phép đọc trực tiếp struct và lát cắt dữ liệu ngay trên buffer mạng vừa nhận mà không cần giải mã trung gian hay cấp phát thêm vùng nhớ trên Heap.
+Lộ trình 3 bước cho zero-copy-rpc:
+Bước 1: Xây dựng khung truyền tải nhị phân [4-byte Length][rkyv payload] trên tokio::net::TcpStream, dùng rkyv::check_archived_root để kiểm tra tính toàn vẹn con trỏ tương đối (CheckBytes) và truy cập trực tiếp ArchivedRpcRequest ngay trên buffer nhận (in địa chỉ con trỏ bộ nhớ để kiểm chứng Zero-Copy).
+Bước 2: Mở rộng xử lý luồng đa request trên cùng kết nối (Keep-Alive RPC) và thực thi tính toán trực tiếp trên mảng cảm biến lớn (Vec<SensorSample>) ở dạng Archived mà không gọi .deserialize().
+Bước 3: Viết Benchmark so sánh tốc độ giải mã giữa Zero-Copy (rkyv) và Standard Deserialization (serde_json) trên gói tin chứa 10.000 điểm dữ liệu.

@@ -1,0 +1,5 @@
+Sang Project 3 (project cuối của Nhóm 11 — Local AI Inference): semantic-file-search (ort + sqlite) — đọc các file .txt / .md trên máy, chia nhỏ văn bản, tạo vector embedding cục bộ bằng mô hình ONNX và lưu vào SQLite để tìm kiếm tài liệu theo ngữ nghĩa (không cần khớp chính xác từ khóa).
+Lộ trình 3 bước cho semantic-file-search:
+Bước 1: Quét thư mục tài liệu (.txt, .md), đọc nội dung và chia thành các đoạn văn bản nhỏ (chunks) kèm siêu dữ liệu (tên file, chỉ số đoạn), lưu vào cơ sở dữ liệu SQLite bằng rusqlite.
+Bước 2: Tích hợp ort (dùng lại cơ chế load-dynamic + onnxruntime.dll 1.20.x đã chạy thành công ở onnx-vision-cam) để tạo vector embedding cục bộ cho từng đoạn văn bản và lưu vector vào SQLite.
+Bước 3: Nhập câu truy vấn tìm kiếm tự nhiên, tính độ tương đồng cosine giữa vector câu hỏi và toàn bộ vector đoạn văn trong SQLite, trả về top kết quả liên quan nhất theo ngữ nghĩa.

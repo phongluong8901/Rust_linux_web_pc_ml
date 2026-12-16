@@ -1,0 +1,5 @@
+Sang Nhóm 12 (RustPC — Lưu trữ, Nén & Đồng bộ Hiệu năng cao) với Project 1: dedup-scanner (rayon + blake3 + walkdir) — công cụ quét thư mục đa luồng, băm nội dung bằng blake3 để phát hiện chính xác các file trùng lặp trong vài giây.
+Lộ trình 3 bước cho dedup-scanner:
+Bước 1: Duyệt toàn bộ cây thư mục bằng walkdir, lọc sơ bộ theo kích thước file (file khác kích thước chắc chắn không trùng, bỏ qua không cần đọc đĩa), sau đó băm song song trên toàn bộ nhân CPU bằng rayon + blake3.
+Bước 2: Tối ưu băm 2 tầng (băm 4KB đầu tiên -> chỉ băm toàn bộ file khi 4KB đầu trùng nhau) để tránh đọc thừa file dung lượng lớn (video, ISO, model AI), kèm thống kê tổng dung lượng lãng phí.
+Bước 3: Bổ sung chế độ dọn dẹp an toàn (--dry-run mặc định để xem trước, --delete để giữ lại 1 bản gốc và xóa các bản sao trùng lặp) + xuất báo cáo JSON.

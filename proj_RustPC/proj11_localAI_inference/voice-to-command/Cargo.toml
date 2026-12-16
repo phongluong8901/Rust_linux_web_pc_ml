@@ -1,0 +1,12 @@
+[package]
+name = "voice-to-command"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Thu âm thanh trực tiếp từ thiết bị đầu vào (WASAPI trên Windows)
+cpal = "0.15"
+# Ghi file WAV chuẩn PCM 16-bit / float cho Whisper đọc lại
+hound = "3.5"
+# [M] Suy luận nhận diện giọng nói Whisper offline (whisper.cpp bindings)
+whisper-rs = "0.13"

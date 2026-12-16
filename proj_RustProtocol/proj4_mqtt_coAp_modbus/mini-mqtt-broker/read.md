@@ -1,0 +1,5 @@
+Bắt đầu Nhóm 4 (Giao thức IoT, Nhúng & Công nghiệp) với Project 1: mini-mqtt-broker (tokio + bytes) — tự viết MQTT v3.1.1 Broker thuần Rust xử lý trực tiếp khung nhị phân trên TCP (cổng chuẩn 1883), tương thích với mosquitto_pub/mosquitto_sub, ESP32 (PubSubClient) và Orange Pi.
+Lộ trình 3 bước cho mini-mqtt-broker:
+Bước 1: Xây dựng bộ giải mã/mã hóa khung nhị phân MQTT v3.1.1 (Fixed Header, mã hóa độ dài biến thiên Variable Byte Integer, chuỗi UTF-8 2-byte prefix), xử lý bắt tay CONNECT $\rightarrow$ CONNACK, giữ kết nối PINGREQ $\rightarrow$ PINGRESP, đăng ký SUBSCRIBE $\rightarrow$ SUBACK và định tuyến PUBLISH (QoS 0, khớp chính xác tên topic).
+Bước 2: Hỗ trợ Topic Wildcard chuẩn MQTT (+ khớp 1 cấp, # khớp nhiều cấp) và Retained Message (lưu bản tin cuối cùng của topic để gửi ngay cho Subscriber mới vào sau).
+Bước 3: Nâng cấp QoS 1 (PUBLISH $\rightarrow$ PUBACK đảm bảo nhận tin tối thiểu 1 lần) và Last Will and Testament (LWT) (tự động phát bản tin trăn trối khi thiết bị IoT/ESP32 mất kết nối đột ngột).

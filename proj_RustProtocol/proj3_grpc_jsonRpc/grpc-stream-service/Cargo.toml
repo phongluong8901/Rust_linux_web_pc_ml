@@ -1,0 +1,20 @@
+[package]
+name = "grpc-stream-service"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Framework gRPC thuần Rust chạy trên HTTP/2 (hyper + tower)
+tonic = "0.12"
+# Bộ mã hóa / giải mã Protocol Buffers (nhị phân)
+prost = "0.13"
+# Runtime bất đồng bộ
+tokio = { version = "1", features = ["full"] }
+# Chuyển mpsc::Receiver thành Stream trả về cho Server Streaming
+tokio-stream = "0.1"
+
+[build-dependencies]
+# Biên dịch file .proto thành code Rust tự động lúc build
+tonic-build = "0.12"
+# Kèm sẵn file thực thi protoc cho Windows/Linux (không cần cài đặt ngoài)
+protoc-bin-vendored = "3"

@@ -10,3 +10,11 @@ semantic-file-search (ort + sqlite): Đọc các file .txt/.md trong máy, tạo
 # ---
 cargo new onnx-vision-cam
 cd onnx-vision-cam
+
+- 
+cargo new voice-to-command
+cd voice-to-command
+
+- 
+cargo new semantic-file-search
+cd semantic-file-search

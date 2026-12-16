@@ -1,0 +1,5 @@
+Sang Project 2 của Nhóm 2 (Web & Giao thức Thời gian thực): realtime-pubsub-hub (axum + tokio-tungstenite) — xây dựng trung tâm phân phối tin nhắn thời gian thực kết hợp SSE (1 chiều) và WebSocket (2 chiều), quản lý đa phòng (Multi-Room) và xử lý backpressure khi có client đọc chậm.
+Lộ trình 3 bước cho realtime-pubsub-hub:
+Bước 1: Dựng Hub nền tảng bằng axum với kênh SSE (GET /sse) đẩy sự kiện 1 chiều theo thời gian thực và API POST /publish phát tin nhắn qua kênh tokio::sync::broadcast không chặn, kèm trang web HTML thử nghiệm tích hợp sẵn tại /.
+Bước 2: Bổ sung WebSocket 2 chiều (GET /ws) và quản lý đa phòng (Multi-Room) để client tham gia từng phòng riêng biệt (?room=...&user=...), gửi/nhận tin nhắn 2 chiều trên WebSocket đồng thời đồng bộ sang các client đang nghe SSE cùng phòng.
+Bước 3: Viết thêm chế độ Client CLI bằng tokio-tungstenite mô phỏng tình huống Slow Client (đọc chậm) và Burst Publisher (bắn tin dồn dập) để kiểm chứng cơ chế Non-blocking Broadcast & Backpressure (xử lý Lagged và tự động ngắt client quá chậm để bảo vệ toàn hệ thống).

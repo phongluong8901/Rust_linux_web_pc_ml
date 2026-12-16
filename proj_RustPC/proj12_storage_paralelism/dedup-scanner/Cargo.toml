@@ -1,0 +1,12 @@
+[package]
+name = "dedup-scanner"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Duyệt đệ quy cây thư mục nhanh và an toàn (tự xử lý lỗi quyền truy cập)
+walkdir = "2.5"
+# Song song hóa vòng lặp trên toàn bộ nhân CPU chỉ với .par_iter()
+rayon = "1.10"
+# Thuật toán băm mật mã tối ưu SIMD (AVX2/AVX-512), nhanh hơn SHA-256 nhiều lần
+blake3 = "1.5"

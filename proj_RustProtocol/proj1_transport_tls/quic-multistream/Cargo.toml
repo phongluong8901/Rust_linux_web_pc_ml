@@ -1,0 +1,15 @@
+[package]
+name = "quic-multistream"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Thư viện QUIC thuần Rust (chạy trên UDP + tích hợp sẵn TLS 1.3)
+quinn = "0.11"
+# Sinh chứng chỉ self-signed cho Server QUIC
+rcgen = "0.13"
+# Cung cấp RootCertStore, CertificateDer, PrivateKeyDer và crypto provider ring
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+# Runtime bất đồng bộ
+tokio = { version = "1", features = ["full"] }
+bytes = "1" # [M] Cung cấp kiểu Bytes dùng cho send_datagram / read_datagram của quinn

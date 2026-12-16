@@ -1,0 +1,10 @@
+[package]
+name = "mini-mqtt-broker"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Runtime bất đồng bộ và TCP socket
+tokio = { version = "1", features = ["full"] }
+# Thao tác bộ đệm nhị phân hiệu năng cao (Bytes, BytesMut, Buf, BufMut)
+bytes = "1"

@@ -1,0 +1,8 @@
+[package]
+name = "http1-from-scratch"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Chỉ dùng duy nhất tokio cho TCP socket và I/O bất đồng bộ, toàn bộ HTTP tự viết từ đầu
+tokio = { version = "1", features = ["full"] }

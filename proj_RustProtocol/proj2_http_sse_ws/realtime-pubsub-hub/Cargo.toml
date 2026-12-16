@@ -1,0 +1,17 @@
+[package]
+name = "realtime-pubsub-hub"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Web framework bất đồng bộ tích hợp sẵn SSE và WebSocket
+axum = { version = "0.7", features = ["ws"] }
+# Runtime bất đồng bộ và kênh broadcast đa người nhận
+tokio = { version = "1", features = ["full"] }
+# Biến broadcast::Receiver thành Stream để trả về cho SSE của axum
+tokio-stream = { version = "0.1", features = ["sync"] }
+# Tuần tự hóa / giải tuần tự hóa dữ liệu JSON cho API publish và payload sự kiện
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio-tungstenite = "0.24" # [M] Thư viện WebSocket Client bất đồng bộ dùng để chạy CLI test tải và backpressure
+futures-util = { version = "0.3", features = ["sink"] } # [M] Cung cấp .split(), .send(), .next() cho luồng WebSocket Client
