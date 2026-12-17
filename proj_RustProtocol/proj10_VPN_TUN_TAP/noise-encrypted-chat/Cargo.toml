@@ -1,0 +1,10 @@
+[package]
+name = "noise-encrypted-chat"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Hiện thực chuẩn Noise Protocol Framework thuần Rust (Curve25519 + ChaCha20Poly1305 + BLAKE2s)
+snow = "0.9"
+# Runtime bất đồng bộ, TCP socket và đọc stdin
+tokio = { version = "1", features = ["full"] }

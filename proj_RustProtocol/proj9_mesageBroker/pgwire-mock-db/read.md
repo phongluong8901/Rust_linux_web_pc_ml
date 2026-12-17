@@ -1,0 +1,4 @@
+Sang Project 2 của Nhóm 9 (Wire Protocol của Database & Message Broker): pgwire-mock-db (tokio + bytes) — tự viết máy chủ PostgreSQL Wire Protocol v3 thuần Rust ở tầng byte nhị phân, cho phép dùng trực tiếp psql (hoặc CLI client tích hợp sẵn) kết nối và chạy truy vấn SQL.
+Lộ trình 2 bước cho pgwire-mock-db:
+Bước 1: Hiện thực bắt tay PostgreSQL v3 (SSLRequest $\rightarrow$ 'N', StartupMessage $\rightarrow$ AuthenticationOk + ParameterStatus + ReadyForQuery) và giao thức Simple Query ('Q') trả về RowDescription ('T'), DataRow ('D'), CommandComplete ('C') cho các lệnh SELECT.
+Bước 2: Bổ sung bộ lưu trữ bảng trên RAM hỗ trợ INSERT, UPDATE, DELETE và xử lý lỗi chuẩn ErrorResponse ('E').

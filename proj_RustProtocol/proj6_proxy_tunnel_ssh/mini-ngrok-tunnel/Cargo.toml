@@ -1,0 +1,20 @@
+[package]
+name = "mini-ngrok-tunnel"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Runtime bất đồng bộ và TCP socket
+tokio = { version = "1", features = ["full"] }
+# Chuyển đổi giữa AsyncRead/AsyncWrite của Tokio và Futures (yamux dùng chuẩn Futures)
+tokio-util = { version = "0.7", features = ["compat"] }
+# Bộ ghép kênh (multiplexer) mở hàng trăm luồng logic trên 1 kết nối TCP duy nhất
+yamux = "0.13"
+# Dùng poll_fn để điều khiển vòng lặp sự kiện của yamux::Connection
+futures = "0.3"
+# [M] Mã hóa đường hầm bằng TLS (dùng ring để build nhanh trên Windows)
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+# [M] Tự sinh chứng chỉ TLS tự ký (Self-Signed Cert) không cần OpenSSL
+rcgen = "0.13"
+# [M] Kiểu dữ liệu chuẩn cho CertificateDer, PrivateKeyDer và ServerName
+rustls-pki-types = "1"

@@ -1,0 +1,4 @@
+Sang Project 2 của Nhóm 11 (Giao thức Ứng dụng Kinh điển & Hệ thống Tệp Mạng): ftp-server-async (tokio) — tự viết máy chủ FTP (RFC 959) thuần Rust tách biệt hoàn toàn 2 kênh kết nối song song: Control Channel (nhận lệnh) và Data Channel (Passive Mode - PASV) để liệt kê thư mục, tải xuống (RETR) và tải lên (STOR).
+Lộ trình 2 bước cho ftp-server-async:
+Bước 1: Dựng FTP Control Channel (TCP 2121) + Passive Data Channel (PASV), hỗ trợ USER/PASS, SYST, PWD, CWD, TYPE, PASV, LIST, RETR, STOR, QUIT trong thư mục sandbox ./ftp_root (chống Path Traversal), kèm sẵn lệnh client tích hợp để test trọn vòng đời upload/list/download ngay trên PowerShell.
+Bước 2: Bổ sung các lệnh quản lý tệp (MKD, RMD, DELE, RNFR/RNTO) và hỗ trợ REST (tải tiếp file bị đứt quãng).

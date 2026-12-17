@@ -1,0 +1,10 @@
+[package]
+name = "mini-dns-server"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Runtime bất đồng bộ và UdpSocket thuần
+tokio = { version = "1", features = ["full"] }
+# Quản lý bộ đệm byte hiệu quả (BytesMut / BufMut) cho khung nhị phân DNS
+bytes = "1"

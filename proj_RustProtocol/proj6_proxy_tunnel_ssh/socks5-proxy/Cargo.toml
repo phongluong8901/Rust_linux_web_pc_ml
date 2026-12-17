@@ -1,0 +1,8 @@
+[package]
+name = "socks5-proxy"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Runtime bất đồng bộ, TCP/UDP socket và copy_bidirectional
+tokio = { version = "1", features = ["full"] }

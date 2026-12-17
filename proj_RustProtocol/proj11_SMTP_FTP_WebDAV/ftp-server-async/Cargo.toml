@@ -1,0 +1,8 @@
+[package]
+name = "ftp-server-async"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Runtime bất đồng bộ, TCP Control/Data socket và thao tác file bất đồng bộ
+tokio = { version = "1", features = ["full"] }

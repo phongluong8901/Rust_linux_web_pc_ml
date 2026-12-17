@@ -1,0 +1,4 @@
+Sang Project 2 của Nhóm 8 (Truyền phát Đa phương tiện & WebRTC): mini-rtsp-server (tokio) — tự viết máy chủ điều khiển luồng camera RTSP (RFC 2326) thuần Rust, xử lý trọn vẹn chu trình OPTIONS $\rightarrow$ DESCRIBE (trả về SDP) $\rightarrow$ SETUP $\rightarrow$ PLAY $\rightarrow$ TEARDOWN và phát luồng video RTP/MJPEG để mở xem trực tiếp trên VLC.
+Lộ trình 2 bước cho mini-rtsp-server:
+Bước 1: Dựng RTSP Control Server (TCP 8554) xử lý đủ 5 lệnh chuẩn (OPTIONS, DESCRIBE trả về SDP, SETUP đọc client_port UDP & cấp Session ID, PLAY, TEARDOWN), kèm sẵn lệnh client tích hợp để test toàn bộ chu trình bắt tay ngay trên PowerShell.
+Bước 2: Nối RTP/MJPEG Video Streamer (RFC 2435) vào lệnh PLAY — tự sinh luồng khung hình JPEG động, đóng gói chuẩn RTP Payload Type 26 bắn tới cổng UDP của Client để mở xem trực tiếp bằng VLC (rtsp://127.0.0.1:8554/live).

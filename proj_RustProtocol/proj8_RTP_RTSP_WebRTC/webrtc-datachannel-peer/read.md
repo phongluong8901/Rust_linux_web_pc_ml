@@ -1,0 +1,4 @@
+Sang Project 3 (project cuối cùng của Nhóm 8 — Truyền phát Đa phương tiện & WebRTC): webrtc-datachannel-peer (webrtc + tokio) — thiết lập kết nối P2P xuyên NAT qua ICE/STUN, trao đổi SDP Signaling và truyền dữ liệu trực tiếp qua WebRTC DataChannel (DTLS + SCTP trên UDP) thuần Rust.
+Lộ trình 2 bước cho webrtc-datachannel-peer:
+Bước 1: Dựng Peer A (offer) và Peer B (answer) dùng webrtc-rs kèm máy chủ STUN công khai (stun:stun.l.google.com:19302), trao đổi SDP Offer/Answer tự động qua 1 socket TCP signaling tạm thời (127.0.0.1:9000) rồi đóng TCP để toàn bộ dữ liệu chạy thuần P2P WebRTC DataChannel.
+Bước 2: Bổ sung chế độ truyền dữ liệu nhị phân (Binary Frame) ở cấu hình Unordered / Unreliable (tắt truyền lại để đạt độ trễ cực thấp như game/điều khiển robot) và đo RTT Ping-Pong thực tế.

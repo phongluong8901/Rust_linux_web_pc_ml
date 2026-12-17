@@ -1,0 +1,4 @@
+Sang Project 3 (project cuối cùng của Nhóm 9 — Wire Protocol của Database & Message Broker): mini-kafka-broker (tokio + bytes) — tự viết Kafka Binary Wire Protocol thuần Rust (cổng chuẩn 9092) xử lý 4 API lõi (ApiVersions, Metadata, Produce, Fetch) gắn trực tiếp với Append-Only Log lưu bền vững trên đĩa.
+Lộ trình 2 bước cho mini-kafka-broker:
+Bước 1: Dựng khung nhị phân chuẩn Kafka ([Size: i32 BE][ApiKey: i16][ApiVersion: i16][CorrelationId: i32][ClientId]), hiện thực ApiVersions (18), Metadata (3), Produce (0) và Fetch (1) ghi/đọc Append-Only Log trên đĩa (./kafka_data/<topic>.log), kèm sẵn CLI versions / produce / fetch để test ngay trên PowerShell.
+Bước 2: Bổ sung Consumer Group Offsets (lưu tiến độ đọc của từng Consumer Group xuống đĩa) và hỗ trợ nhiều Partition theo khóa (Key Hashing).

@@ -1,0 +1,4 @@
+Bắt đầu Nhóm 9 (Wire Protocol của Database & Message Broker) với Project 1: mini-nats-server (tokio + bytes) — tự viết máy chủ NATS Broker theo đúng giao thức text siêu nhẹ của NATS (INFO, CONNECT, PING/PONG, SUB/UNSUB, PUB, MSG), có thể kết nối trực tiếp bằng nats CLI chính chủ hoặc chế độ pub/sub tích hợp sẵn.
+Lộ trình 2 bước cho mini-nats-server:
+Bước 1: Dựng NATS Broker (TCP 4222) xử lý trọn vẹn giao thức INFO, CONNECT, PING/PONG, SUB/UNSUB, PUB và đẩy MSG bất đồng bộ tới toàn bộ subscriber, kèm sẵn CLI sub / pub để test ngay trên PowerShell.
+Bước 2: Bổ sung Wildcard Matching (*, >), Queue Groups (cân bằng tải chỉ giao tin cho 1 worker trong nhóm) và Request-Reply (reply-to).

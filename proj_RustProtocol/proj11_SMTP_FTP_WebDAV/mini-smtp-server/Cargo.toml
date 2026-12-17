@@ -1,0 +1,8 @@
+[package]
+name = "mini-smtp-server"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Runtime bất đồng bộ, TCP socket và ghi file .eml bất đồng bộ
+tokio = { version = "1", features = ["full"] }

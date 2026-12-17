@@ -1,0 +1,10 @@
+[package]
+name = "pgwire-mock-db"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Runtime bất đồng bộ và TCP socket
+tokio = { version = "1", features = ["full"] }
+# Đóng gói khung nhị phân Big-Endian chuẩn PostgreSQL Wire Protocol v3
+bytes = "1"

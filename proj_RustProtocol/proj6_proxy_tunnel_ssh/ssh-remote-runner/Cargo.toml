@@ -1,0 +1,14 @@
+[package]
+name = "ssh-remote-runner"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Thư viện SSH2 thuần Rust (hỗ trợ cả Server và Client bất đồng bộ trên Tokio)
+russh = "0.45"
+# Sinh và xử lý khóa mật mã SSH (Ed25519, RSA)
+russh-keys = "0.45"
+# Runtime bất đồng bộ và chạy tiến trình hệ thống (tokio::process::Command)
+tokio = { version = "1", features = ["full"] }
+# Macro hỗ trợ viết async fn bên trong trait Handler của russh
+async-trait = "0.1"

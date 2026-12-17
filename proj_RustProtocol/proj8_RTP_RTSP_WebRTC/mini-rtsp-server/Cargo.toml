@@ -1,0 +1,12 @@
+[package]
+name = "mini-rtsp-server"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Runtime bất đồng bộ, TCP (RTSP Signaling) và UDP (RTP Media ở Bước 2)
+tokio = { version = "1", features = ["full"] }
+# Đóng gói khung nhị phân RTP/MJPEG ở Bước 2
+bytes = "1"
+# [M] Bộ mã hóa JPEG thuần Rust siêu nhẹ để sinh khung hình MJPEG thời gian thực
+jpeg-encoder = "0.6"

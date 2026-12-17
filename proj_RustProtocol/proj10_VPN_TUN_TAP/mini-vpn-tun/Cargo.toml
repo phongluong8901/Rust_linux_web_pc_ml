@@ -1,0 +1,17 @@
+[package]
+name = "mini-vpn-tun"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+[dependencies]
+# Thư viện tạo và đọc/ghi bất đồng bộ card mạng ảo TUN/TAP trên Tokio
+tun-rs = { version = "2", features = ["async"] }
+# Chuẩn mật mã Noise Protocol Framework (Curve25519 + ChaCha20Poly1305 + BLAKE2s)
+snow = "0.9"
+# Runtime bất đồng bộ, UDP socket và TCP tạm thời để trao đổi handshake Noise XX
+tokio = { version = "1", features = ["full"] }
+
+[target.'cfg(all(target_os = "windows", target_env = "msvc"))'.dependencies]
+# Nhúng sẵn Wintun cho bản build Windows MSVC
+tun-rs = { version = "2", features = ["async", "wintun-embed"] }

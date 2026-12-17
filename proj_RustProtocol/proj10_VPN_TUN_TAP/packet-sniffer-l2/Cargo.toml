@@ -1,0 +1,8 @@
+[package]
+name = "packet-sniffer-l2"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Bắt gói tin tầng DataLink (L2) và cung cấp sẵn parser chuẩn cho Ethernet, IPv4/v6, TCP, UDP, ICMP
+pnet = "0.35"

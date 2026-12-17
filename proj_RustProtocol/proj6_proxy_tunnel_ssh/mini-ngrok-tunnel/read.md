@@ -1,0 +1,5 @@
+Sang Project 2 của Nhóm 6 (Proxy, Tunneling & Điều khiển từ xa): mini-ngrok-tunnel (tokio + yamux) — tạo Reverse Tunnel (tương tự ngrok / frp): ghép nhiều kết nối TCP từ người dùng bên ngoài đi ngược qua 1 kết nối TCP duy nhất vào máy local đang nằm sau NAT.
+Lộ trình 3 bước cho mini-ngrok-tunnel:
+Bước 1: Xây dựng lõi Reverse Tunnel với yamux (ghép kênh đa luồng trên 1 socket TCP): Tunnel Server (VPS) nhận kết nối từ user bên ngoài (18080) và mở luồng Yamux đẩy ngược về Local Agent (17000) để chuyển tiếp vào dịch vụ nội bộ (127.0.0.1:8000), kèm sẵn chế độ demo-web để test ngay.
+Bước 2: Bổ sung Token Authentication khi Agent đăng ký đường hầm và Auto-Reconnect (tự động nối lại đường hầm nếu rớt mạng).
+Bước 3: Nâng cấp mã hóa đường hầm bằng TLS (tokio-rustls) để bảo vệ toàn bộ lưu lượng đi qua Internet.

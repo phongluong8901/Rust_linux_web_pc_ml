@@ -1,0 +1,10 @@
+[package]
+name = "mini-nats-server"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Runtime bất đồng bộ, TCP socket và kênh mpsc cho fan-out không khóa socket
+tokio = { version = "1", features = ["full"] }
+# Đóng gói khung dữ liệu Bytes zero-copy khi đẩy MSG tới nhiều subscriber
+bytes = "1"

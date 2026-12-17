@@ -1,0 +1,10 @@
+[package]
+name = "ntp-time-client"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Runtime bất đồng bộ và UdpSocket thuần
+tokio = { version = "1", features = ["full"] }
+# Đọc/ghi số nguyên Big-Endian (Network Byte Order) cho khung 48 byte NTPv4
+byteorder = "1"

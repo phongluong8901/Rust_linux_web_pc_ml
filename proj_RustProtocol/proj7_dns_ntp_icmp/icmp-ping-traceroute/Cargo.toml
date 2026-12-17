@@ -1,0 +1,8 @@
+[package]
+name = "icmp-ping-traceroute"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Mở Raw Socket ICMPv4 và cấu hình trực tiếp IP TTL ở tầng hệ điều hành
+socket2 = "0.5"

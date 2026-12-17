@@ -1,0 +1,10 @@
+[package]
+name = "mini-kafka-broker"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Runtime bất đồng bộ, TCP socket và file I/O
+tokio = { version = "1", features = ["full"] }
+# Đóng gói/giải mã khung nhị phân Big-Endian chuẩn Kafka Wire Protocol
+bytes = "1"

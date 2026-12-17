@@ -1,0 +1,4 @@
+Bắt đầu Nhóm 10 (VPN, Mật mã Giao vận & Mạng Tầng Thấp) với Project 1: noise-encrypted-chat (snow + tokio) — tự xây dựng kênh truyền mã hóa đầu cuối (End-to-End Encryption) bằng Noise Protocol Framework (Noise_XX_25519_ChaChaPoly_BLAKE2s, nền tảng mật mã của WireGuard) trên TCP bất đồng bộ, không cần chứng chỉ X.509/CA nhưng vẫn xác thực khóa công khai hai chiều và chống nghe lén/giả mạo.
+Lộ trình 2 bước cho noise-encrypted-chat:
+Bước 1: Dựng bắt tay Noise XX (Initiator ở phía Client và Responder ở phía Server) trên khung tin nhắn độ dài 2-byte (u16 BE), chuyển sang chế độ Transport Mode mã hóa/giải mã chat P2P thời gian thực.
+Bước 2: Bổ sung Static Public Key Verification (Pinning) (in fingerprint khóa công khai của peer sau khi bắt tay và kiểm tra danh sách khóa tin cậy) cùng lệnh /rekey thay khóa phiên định kỳ.

@@ -1,0 +1,4 @@
+Bắt đầu Nhóm 11 (Giao thức Ứng dụng Kinh điển & Hệ thống Tệp Mạng) với Project 1: mini-smtp-server (tokio) — tự viết máy chủ nhận email SMTP (RFC 5321) thuần Rust với State Machine chặt chẽ (EHLO/HELO $\rightarrow$ MAIL FROM $\rightarrow$ RCPT TO $\rightarrow$ DATA $\rightarrow$ QUIT), tự động lưu mỗi bức thư nhận được thành file .eml cục bộ để test hệ thống gửi mail.
+Lộ trình 2 bước cho mini-smtp-server:
+Bước 1: Dựng SMTP State Machine (TCP 2525) xử lý đầy đủ EHLO/HELO, MAIL FROM, RCPT TO, DATA (có xử lý dot-unstuffing chuẩn RFC 5321), RSET, NOOP, QUIT, lưu thư ra ./mail_inbox/*.eml, kèm sẵn lệnh client tích hợp để test ngay trên PowerShell.
+Bước 2: Nâng cấp hỗ trợ STARTTLS (nâng cấp kết nối TCP trần lên TLS trực tiếp giữa phiên bằng tokio-rustls + rcgen) và xác thực AUTH PLAIN.

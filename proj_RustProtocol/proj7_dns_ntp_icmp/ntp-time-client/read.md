@@ -1,0 +1,4 @@
+Sang Project 2 của Nhóm 7 (Hạ tầng Mạng Lõi & Khám phá): ntp-time-client (tokio + byteorder) — tự viết NTPv4 Client (RFC 5905) thuần Rust qua UDP (cổng chuẩn 123) để đồng bộ thời gian chính xác tới mili-giây, tự tính Round-Trip Delay ($\delta$) và Clock Offset ($\theta$) từ 4 mốc thời gian $T_1, T_2, T_3, T_4$.
+Lộ trình 2 bước cho ntp-time-client:
+Bước 1: Đóng gói & giải mã khung nhị phân NTPv4 (48 byte) bằng byteorder, chuyển đổi mốc thời gian NTP (1900) $\leftrightarrow$ Unix (1970), tính $\delta$ (độ trễ mạng) và $\theta$ (độ lệch đồng hồ máy tính) trực tiếp với time.cloudflare.com:123 / time.google.com:123.
+Bước 2: Nâng cấp thành Multi-Server NTP Sampler — truy vấn song song nhiều máy chủ NTP (pool.ntp.org, time.google.com, time.cloudflare.com), lọc nhiễu (chọn mẫu có độ trễ nhỏ nhất) và xuất báo cáo đồng bộ.

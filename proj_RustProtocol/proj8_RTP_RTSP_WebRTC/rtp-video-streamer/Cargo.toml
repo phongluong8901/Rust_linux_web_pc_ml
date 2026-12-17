@@ -1,0 +1,10 @@
+[package]
+name = "rtp-video-streamer"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Runtime bất đồng bộ, bộ định thời 30 FPS và UdpSocket
+tokio = { version = "1", features = ["full"] }
+# Đóng gói khung nhị phân RTP Header (Big-Endian) hiệu quả
+bytes = "1"
