@@ -1,0 +1,17 @@
+[package]
+name = "mtls-zero-trust-proxy"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Runtime bất đồng bộ & TCP socket
+tokio = { version = "1", features = ["full"] }
+# TLS 1.3 thuần Rust hỗ trợ mTLS (WebPkiClientVerifier)
+rustls = { version = "0.23", features = ["ring"] }
+tokio-rustls = "0.26"
+rustls-pemfile = "2"
+# Web framework cho Backend nội bộ sau lớp Proxy
+axum = "0.7"
+# Sinh nhanh bộ chứng chỉ CA / Server / Client cho lab và trích xuất CN
+rcgen = "0.13"
+x509-parser = "0.16"

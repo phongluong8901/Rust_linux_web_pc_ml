@@ -1,0 +1,14 @@
+[package]
+name = "file-integrity-monitor"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Hàm băm mật mã tốc độ cực cao (SIMD) để băm tệp và dựng Merkle Root
+blake3 = "1"
+# SQLite nhúng sẵn (bundled) lưu trữ baseline toàn vẹn
+rusqlite = { version = "0.32", features = ["bundled"] }
+# Duyệt đệ quy toàn bộ cây thư mục mục tiêu
+walkdir = "2"
+# [M] Giám sát sự kiện hệ thống tệp thời gian thực (ReadDirectoryChangesW trên Windows / inotify trên Linux)
+notify = "6"

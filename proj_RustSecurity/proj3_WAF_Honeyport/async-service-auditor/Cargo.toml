@@ -1,0 +1,18 @@
+[package]
+name = "async-service-auditor"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Runtime bất đồng bộ, Semaphore giới hạn tốc độ & timeout
+tokio = { version = "1", features = ["full"] }
+# Tinh chỉnh TCP socket tầng thấp (non-blocking, nodelay, reuse)
+socket2 = "0.5"
+# Bắt tay TLS thuần Rust để lấy phiên bản TLS, cipher suite & chứng chỉ server
+rustls = { version = "0.23", features = ["ring"] }
+tokio-rustls = "0.26"
+# Giải mã chứng chỉ X.509 trả về từ server (Subject, Issuer, Validity)
+x509-parser = "0.16"
+# [M] Xuất báo cáo kiểm kê định dạng JSON có cấu trúc
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

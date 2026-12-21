@@ -1,0 +1,22 @@
+[package]
+name = "cli-pass-manager"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# KDF Argon2id chống brute-force bằng GPU/ASIC
+argon2 = "0.5"
+# Mã hóa xác thực AES-256-GCM (kèm AAD)
+aes-gcm = "0.10"
+# SQLite nhúng sẵn (bundled) -> build thẳng trên Windows/Linux không cần cài libsqlite3
+rusqlite = { version = "0.32", features = ["bundled"] }
+# Băm verifier cho master key & so sánh theo thời gian hằng (chống timing attack)
+sha2 = "0.10"
+subtle = "2"
+# Nguồn ngẫu nhiên mật mã từ hệ điều hành & xóa sạch khóa khỏi RAM
+rand = "0.8"
+zeroize = "1"
+# Nhập mật khẩu chính ẩn ký tự trên terminal
+rpassword = "7"
+# [M] Sinh mã xác thực 2 bước TOTP (RFC 6238) tương thích Google Authenticator / Authy
+totp-rs = "5"

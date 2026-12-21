@@ -1,0 +1,4 @@
+Bắt đầu Nhóm 2 (Hạ tầng Khóa Công Khai, mTLS & Xác thực Hiện đại) với Project 1: mini-ca-pki (rcgen + x509-parser) — tự xây dựng hệ thống CA nội bộ 3 tầng (Root CA $\rightarrow$ Intermediate CA $\rightarrow$ Leaf Cert) dùng khóa Ed25519, xuất cả định dạng PEM lẫn DER, kèm lệnh kiểm toán (inspect) đọc chi tiết cấu trúc X.509 (Subject, Issuer, thời hạn, BasicConstraints, KeyUsage, SAN).
+Lộ trình 2 bước cho mini-ca-pki:
+Bước 1: Dựng lệnh init-pki tạo trọn bộ chuỗi 3 tầng (Root CA $\rightarrow$ Intermediate CA $\rightarrow$ Leaf Cert cho api.lab.local & 127.0.0.1), xuất ra cả .pem và .der, cùng lệnh inspect phân tích sâu bất kỳ chứng chỉ X.509 nào.
+Bước 2: Bổ sung lệnh verify-chain tự xác minh chữ ký mật mã Ed25519 trực tiếp trên vùng TBS (To-Be-Signed) qua từng tầng (Leaf $\rightarrow$ Intermediate $\rightarrow$ Root) bằng ed25519-dalek, kiểm tra ràng buộc BasicConstraints (pathLenConstraint) và kiểm toán chính sách SAN/hạn dùng.

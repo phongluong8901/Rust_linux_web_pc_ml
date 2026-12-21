@@ -1,0 +1,4 @@
+Sang Project 2 của Nhóm 2 (Hạ tầng Khóa Công Khai, mTLS & Xác thực Hiện đại): mtls-zero-trust-proxy (tokio-rustls + rustls + axum) — dựng Reverse Proxy bắt buộc xác thực hai chiều (mTLS): từ chối mọi kết nối không mang chứng chỉ Client do CA nội bộ ký, trích xuất danh tính (CN) từ chứng chỉ X.509 của Client và tiêm header X-Client-CN xuống Backend axum để phân quyền Zero-Trust.
+Lộ trình 2 bước cho mtls-zero-trust-proxy:
+Bước 1: Tự sinh bộ chứng chỉ lab (gen-certs: Root CA, Server Cert, Client Cert cho admin-service và guest-service), dựng mTLS Proxy (127.0.0.1:8443) dùng WebPkiClientVerifier bắt buộc xác thực Client, trích xuất CN và chuyển tiếp request xuống Backend axum (127.0.0.1:8080), kèm lệnh client tích hợp để test.
+Bước 2: Bổ sung chính sách phân quyền Zero-Trust (RBAC) ngay tại Proxy theo CN/SAN (chỉ cho admin-service gọi /admin/*, chặn guest-service với 403 Forbidden) và danh sách thu hồi chứng chỉ (CRL / Serial Blacklist).

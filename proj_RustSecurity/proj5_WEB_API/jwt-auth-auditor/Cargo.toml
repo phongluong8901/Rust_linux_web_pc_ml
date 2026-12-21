@@ -1,0 +1,19 @@
+[package]
+name = "jwt-auth-auditor"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Giải mã Base64URL của phần Header và Payload JWT
+base64 = "0.22"
+# Xử lý JSON cho Header, Claims và xuất báo cáo
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Sinh token mẫu cho chế độ demo và xác minh chữ ký JWT
+jsonwebtoken = "9"
+# Kiểm chứng chữ ký HMAC-SHA256 độc lập ở tầng thấp
+hmac = "0.12"
+sha2 = "0.10"
+# [M] Runtime bất đồng bộ & HTTP client (dùng rustls-tls để build mượt trên Windows không cần OpenSSL)
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }

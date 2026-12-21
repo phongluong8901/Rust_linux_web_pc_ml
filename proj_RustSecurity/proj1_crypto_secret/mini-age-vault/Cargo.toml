@@ -1,0 +1,19 @@
+[package]
+name = "mini-age-vault"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Mã hóa xác thực AEAD ChaCha20-Poly1305
+chacha20poly1305 = "0.10"
+# Trao đổi khóa đường cong Elliptic X25519 (bật static_secrets cho khóa tĩnh người nhận)
+x25519-dalek = { version = "2", features = ["static_secrets"] }
+# Hàm dẫn xuất khóa HKDF kết hợp SHA-256
+hkdf = "0.12"
+sha2 = "0.10"
+# Nguồn ngẫu nhiên mật mã từ hệ điều hành (OsRng)
+rand = "0.8"
+# Tự động ghi đè 0x00 lên vùng nhớ chứa khóa bí mật khi không còn dùng
+zeroize = "1"
+# Mã hóa/giải mã khóa sang chuỗi hex dễ lưu trữ
+hex = "0.4"

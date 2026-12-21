@@ -1,0 +1,15 @@
+[package]
+name = "web-header-auditor"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+# HTTP client dùng rustls-tls (build trực tiếp trên Windows/Linux không cần OpenSSL)
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+# Chuẩn hóa và kiểm tra scheme (http vs https) của URL mục tiêu
+url = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# [M] Phân tích cú pháp HTML thụ động (meta CSP, SRI script, form action, target=_blank)
+scraper = "0.20"

@@ -1,0 +1,7 @@
+google-genai
+numpy
+sounddevice
+soundfile
+python-dotenv
+fastapi
+uvicorn[standard]

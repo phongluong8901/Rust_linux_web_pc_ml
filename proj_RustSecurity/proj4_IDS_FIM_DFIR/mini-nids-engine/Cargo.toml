@@ -1,0 +1,12 @@
+[package]
+name = "mini-nids-engine"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Giải mã gói tin Ethernet / IPv4 / TCP / UDP thuần Rust (không cần Npcap SDK)
+pnet_packet = "0.35"
+# Quét đa mẫu chữ ký trên payload với độ phức tạp tuyến tính O(n)
+aho-corasick = "1"
+# Bảng băm đồng thời theo dõi trạng thái Port Scan theo từng IP nguồn
+dashmap = "6"

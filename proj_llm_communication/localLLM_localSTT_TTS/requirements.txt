@@ -1,0 +1,8 @@
+faster-whisper
+piper-tts
+httpx
+numpy
+soundfile
+python-dotenv
+fastapi
+uvicorn[standard]

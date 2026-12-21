@@ -1,0 +1,4 @@
+Bắt đầu Nhóm 1 (Mật mã học Ứng dụng & Quản lý Bí mật) với Project 1: mini-age-vault — công cụ CLI mã hóa tệp bất đối xứng theo mô hình lai (Hybrid Encryption) kiểu age: trao đổi khóa X25519, dẫn xuất khóa phiên bằng HKDF-SHA256, mã hóa xác thực ChaCha20-Poly1305 và tự động xóa sạch khóa khỏi RAM bằng zeroize.
+Lộ trình 2 bước cho mini-age-vault:
+Bước 1: Sinh cặp khóa X25519 (keygen), mã hóa (encrypt) và giải mã (decrypt) tệp theo mô hình lai (Ephemeral X25519 + HKDF-SHA256 + ChaCha20-Poly1305), lưu định dạng nhị phân có magic header và xóa sạch khóa khỏi RAM ngay sau khi dùng.
+Bước 2: Nâng cấp sang Chunked Streaming AEAD (mã hóa theo từng khối 64 KB cho tệp lớn hàng GB, chống tráo thứ tự/cắt cụt chunk bằng AAD) và hỗ trợ nhiều người nhận (Multi-recipient).

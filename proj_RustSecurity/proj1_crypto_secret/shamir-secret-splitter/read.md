@@ -1,0 +1,4 @@
+Sang Project 3 (project cuối cùng của Nhóm 1 — Mật mã học Ứng dụng & Quản lý Bí mật): shamir-secret-splitter — tự cài đặt thuật toán chia sẻ bí mật Shamir's Secret Sharing ($k$-of-$n$) trên trường hữu hạn $GF(2^8)$ (đa thức tối giản 0x11b chuẩn AES), tách một bí mật thành $n$ mảnh mà chỉ cần bất kỳ $k$ mảnh là khôi phục nguyên vẹn, còn $k - 1$ mảnh không lộ bất kỳ thông tin nào (Information-Theoretic Security).
+Lộ trình 2 bước cho shamir-secret-splitter:
+Bước 1: Tự cài đặt bộ phép toán trường hữu hạn $GF(2^8)$ (+, *, inv, /), tách bí mật (split) bằng đa thức ngẫu nhiên bậc $k - 1$ sinh từ OsRng, khôi phục bí mật (combine) bằng nội suy Lagrange tại $x = 0$, và xóa sạch hệ số đa thức khỏi RAM bằng zeroize.
+Bước 2: Bổ sung SHA-256 integrity checksum (nhúng trước khi tách để phát hiện ngay nếu truyền thiếu mảnh hoặc mảnh bị sửa 1 bit) và hỗ trợ đọc/ghi trực tiếp từ tệp.

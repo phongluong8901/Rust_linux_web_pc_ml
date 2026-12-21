@@ -1,0 +1,12 @@
+[package]
+name = "mini-ca-pki"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Sinh chứng chỉ X.509 v3, khóa Ed25519 và ký theo chuỗi CA nhiều tầng
+rcgen = "0.13"
+# Giải mã và kiểm toán cấu trúc chứng chỉ X.509 (PEM & DER)
+x509-parser = "0.16"
+# [M] Xác minh chữ ký số Ed25519 trực tiếp trên vùng TBS của chứng chỉ X.509
+ed25519-dalek = "2"

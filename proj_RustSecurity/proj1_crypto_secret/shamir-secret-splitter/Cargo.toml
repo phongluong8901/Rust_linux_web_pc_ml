@@ -1,0 +1,16 @@
+[package]
+name = "shamir-secret-splitter"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Nguồn ngẫu nhiên mật mã từ hệ điều hành (OsRng) để sinh hệ số đa thức
+rand = "0.8"
+# Tự động xóa sạch bí mật và hệ số đa thức khỏi RAM sau khi dùng
+zeroize = "1"
+# Mã hóa/giải mã các mảnh share sang chuỗi hex gọn nhẹ
+hex = "0.4"
+# [M] Băm SHA-256 để nhúng mã kiểm tra toàn vẹn vào bí mật trước khi tách
+sha2 = "0.10"
+# [M] So sánh checksum theo thời gian hằng
+subtle = "2"

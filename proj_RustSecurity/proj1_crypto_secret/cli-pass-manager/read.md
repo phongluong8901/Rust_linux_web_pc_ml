@@ -1,0 +1,4 @@
+Sang Project 2 của Nhóm 1 (Mật mã học Ứng dụng & Quản lý Bí mật): cli-pass-manager — két mật khẩu cục bộ dùng Argon2id dẫn xuất khóa từ mật khẩu chính, mã hóa từng bản ghi bằng AES-256-GCM lưu trong SQLite (rusqlite), xác thực khóa theo thời gian hằng (subtle::ConstantTimeEq) và tự xóa sạch khóa khỏi RAM bằng zeroize.
+Lộ trình 2 bước cho cli-pass-manager:
+Bước 1: Khởi tạo vault (init), dẫn xuất khóa chủ bằng Argon2id + salt ngẫu nhiên, xác thực bằng ConstantTimeEq, lưu trữ bản ghi mã hóa AES-256-GCM (kèm AAD gắn tên dịch vụ để chống tráo bản ghi giữa các dòng SQLite) với các lệnh add, get, list, del.
+Bước 2: Tích hợp sinh mã 2FA TOTP (RFC 6238) (totp-rs) và bộ sinh mật khẩu ngẫu nhiên mật mã (gen).

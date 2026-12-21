@@ -1,0 +1,16 @@
+[package]
+name = "fido2-passkey-lab"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Web framework bất đồng bộ cho Relying Party API và trang test HTML/JS
+axum = "0.7"
+# Runtime bất đồng bộ & TCP listener
+tokio = { version = "1", features = ["full"] }
+# Cài đặt chuẩn WebAuthn / FIDO2 Passkeys (challenge-response, xác minh chữ ký, sign_count)
+webauthn-rs = "0.5"
+# Xử lý JSON trao đổi giữa trình duyệt và server
+serde_json = "1"
+# Sinh user_id ngẫu nhiên chuẩn UUID v4 cho WebAuthn
+uuid = { version = "1", features = ["v4"] }

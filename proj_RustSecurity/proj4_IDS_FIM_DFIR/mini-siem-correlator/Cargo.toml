@@ -1,0 +1,15 @@
+[package]
+name = "mini-siem-correlator"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Giải mã trực tiếp file Windows Event Log nhị phân (.evtx) sang JSON thuần Rust
+evtx = "0.8"
+# Parse và xuất sự kiện / cảnh báo định dạng JSON
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Trích xuất IP, user, hành vi từ dòng log text (syslog / auth.log)
+regex = "1"
+# [M] Runtime bất đồng bộ cho UDP Syslog Collector thời gian thực
+tokio = { version = "1", features = ["full"] }

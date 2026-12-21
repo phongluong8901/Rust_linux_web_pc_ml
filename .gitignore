@@ -1,12 +1,27 @@
-﻿# Rust build
+# Rust build
 target/
 **/*.rs.bk
 
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
 # AI Models & ONNX Runtime SDK
 *.onnx
+*.onnx.json
 *.pt
 *.pth
 *.safetensors
+*.gguf
+*.bin
 onnxruntime-*/
 
 # Prebuilt binaries & archives
@@ -19,19 +34,38 @@ onnxruntime-*/
 *.zip
 *.tar.gz
 
+# Keys, certificates & crypto test artifacts
+*.key
+*.pem
+*.der
+*.pub
+*.crt
+*.csr
+*.p12
+*.pfx
+*.age
+pki_out/
+mtls_certs/
+
 # Local databases, logs & secrets
 *.db
 *.sqlite
 *.sqlite3
 *.log
+*.jsonl
 .env
 .env.*
 
-# Generated test outputs (tùy chọn)
+# Generated media & test outputs
 preprocessed_*.jpg
+*.wav
+*.mp3
 
-# Frontend / Tauri (nếu sau này có)
+# Frontend / Tauri
 node_modules/
 dist/
 
-*.bin
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini

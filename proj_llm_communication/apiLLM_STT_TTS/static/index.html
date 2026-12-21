@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="vi" class="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voice Edge Lab - Project 1 (Gemini)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased">
+    <!-- Header -->
+    <header class="border-b border-slate-800/80 bg-slate-900/70 backdrop-blur px-5 py-3.5">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-9 h-9 rounded-lg bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-sm font-semibold tracking-tight text-slate-100">Voice Edge Lab — Project 1</h1>
+                    <p id="modelInfo" class="text-xs font-mono text-slate-400">Đang đọc cấu hình .env...</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <span id="connBadge"
+                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                    Đang kết nối
+                </span>
+                <span id="stageBadge"
+                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono bg-slate-800/80 text-slate-300 border border-slate-700">
+                    IDLE
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-5 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left: Controls + Waveform + Transcript -->
+        <section class="lg:col-span-7 flex flex-col gap-4">
+            <!-- Mode & Options Card -->
+            <div
+                class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <label class="block text-[11px] font-medium uppercase tracking-wider text-slate-400 mb-1.5">Kiến
+                        trúc Pipeline</label>
+                    <div class="inline-flex rounded-lg bg-slate-950 border border-slate-800 p-1 gap-1" role="group">
+                        <button id="modeCascade" type="button"
+                            class="px-3 py-1.5 rounded-md text-xs font-medium transition bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
+                            Cascade (STT -&gt; LLM -&gt; TTS)
+                        </button>
+                        <button id="modeNative" type="button"
+                            class="px-3 py-1.5 rounded-md text-xs font-medium transition text-slate-400 hover:text-slate-200 border border-transparent">
+                            Native Audio (Audio -&gt; LLM -&gt; TTS)
+                        </button>
+                    </div>
+                </div>
+
+                <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                    <input id="splitCommas" type="checkbox" class="sr-only peer" />
+                    <div
+                        class="w-9 h-5 bg-slate-800 rounded-full peer peer-checked:bg-cyan-500/80 relative transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:rounded-full after:bg-slate-200 after:transition peer-checked:after:translate-x-4">
+                    </div>
+                    <span class="text-xs text-slate-300">Cắt theo dấu phẩy (giảm TTFB, tăng TTS calls)</span>
+                </label>
+            </div>
+
+            <!-- Error Banner -->
+            <div id="errorBanner"
+                class="hidden rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs text-rose-200 flex items-start gap-2.5">
+                <svg class="w-4 h-4 shrink-0 mt-0.5 text-rose-400" fill="none" stroke="currentColor" stroke-width="2"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+                </svg>
+                <span id="errorText" class="break-all flex-1"></span>
+                <button id="closeError" type="button"
+                    class="text-rose-300 hover:text-white text-xs font-mono">X</button>
+            </div>
+
+            <!-- Recorder & Waveform -->
+            <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 flex flex-col gap-3">
+                <canvas id="waveCanvas" height="68"
+                    class="w-full h-[68px] rounded-lg bg-slate-950 border border-slate-800/80"></canvas>
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button id="micBtn" type="button"
+                            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition shadow-sm">
+                            <svg id="micIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+                            </svg>
+                            <span id="micLabel">Bắt đầu nói</span>
+                        </button>
+
+                        <button id="stopBtn" type="button" disabled
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg text-sm font-medium bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-slate-200 border border-slate-700 transition">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <rect x="6" y="6" width="12" height="12" rx="2" />
+                            </svg>
+                            Dừng / Ngắt lời
+                        </button>
+
+                        <button id="uploadBtn" type="button"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+                            <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                            </svg>
+                            Gửi file WAV/MP3
+                        </button>
+                        <input id="audioFileInput" type="file" accept="audio/*" class="hidden" />
+                    </div>
+
+                    <div class="flex items-center gap-3 text-xs text-slate-400 font-mono">
+                        <span id="recTimer">00:00</span>
+                        <span
+                            class="hidden sm:inline px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-[11px]">Phím
+                            Space</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conversation Transcript -->
+            <div class="rounded-xl border border-slate-800 bg-slate-900/60 flex flex-col flex-1 min-h-[300px]">
+                <div class="px-4 py-2.5 border-b border-slate-800 flex items-center justify-between">
+                    <span class="text-xs font-medium text-slate-300">Luồng hội thoại</span>
+                    <button id="clearChat" type="button"
+                        class="text-xs text-slate-400 hover:text-slate-200 transition">Xóa log</button>
+                </div>
+                <div id="chatBox" class="p-4 flex flex-col gap-3 overflow-y-auto max-h-[400px] text-sm">
+                    <div id="emptyHint" class="text-xs text-slate-500 text-center py-10">
+                        Bấm <span class="text-slate-300 font-medium">Bắt đầu nói</span>, <span
+                            class="text-slate-300 font-medium">Gửi file WAV/MP3</span> hoặc nhấn <span
+                            class="font-mono text-slate-300">Space</span> để chạy lượt test đầu tiên.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right: Metrics & Benchmark History -->
+        <section class="lg:col-span-5 flex flex-col gap-4">
+            <!-- Latest Turn Metrics -->
+            <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-300">Latency lượt gần nhất</h2>
+                    <span id="metricModeTag" class="text-[11px] font-mono text-slate-400">--</span>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                    <div class="rounded-lg bg-slate-950 border border-slate-800 p-3">
+                        <div class="text-[11px] text-slate-400">STT</div>
+                        <div id="mStt" class="text-lg font-mono font-semibold text-slate-100 mt-0.5">--</div>
+                    </div>
+                    <div class="rounded-lg bg-slate-950 border border-slate-800 p-3">
+                        <div class="text-[11px] text-slate-400">LLM TTFT</div>
+                        <div id="mLlm" class="text-lg font-mono font-semibold text-slate-100 mt-0.5">--</div>
+                    </div>
+                    <div class="rounded-lg bg-slate-950 border border-slate-800 p-3">
+                        <div class="text-[11px] text-slate-400">Chunk 1 Buf</div>
+                        <div id="mChunk" class="text-lg font-mono font-semibold text-slate-100 mt-0.5">--</div>
+                    </div>
+                    <div class="rounded-lg bg-slate-950 border border-slate-800 p-3">
+                        <div class="text-[11px] text-slate-400">TTS TTFB</div>
+                        <div id="mTts" class="text-lg font-mono font-semibold text-slate-100 mt-0.5">--</div>
+                    </div>
+                    <div class="rounded-lg bg-cyan-950/40 border border-cyan-500/40 p-3">
+                        <div class="text-[11px] text-cyan-300">Total E2E</div>
+                        <div id="mTotal" class="text-lg font-mono font-semibold text-cyan-200 mt-0.5">--</div>
+                    </div>
+                    <div class="rounded-lg bg-slate-950 border border-slate-800 p-3">
+                        <div class="text-[11px] text-slate-400">TTS Calls</div>
+                        <div id="mCalls" class="text-lg font-mono font-semibold text-slate-100 mt-0.5">--</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Benchmark Table -->
+            <div class="rounded-xl border border-slate-800 bg-slate-900/60 flex flex-col flex-1 min-h-[260px]">
+                <div class="px-4 py-2.5 border-b border-slate-800 flex items-center justify-between">
+                    <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-300">Bảng so sánh các lượt đo
+                    </h2>
+                    <span id="runCount" class="text-[11px] font-mono text-slate-400">0 lượt</span>
+                </div>
+                <div class="overflow-x-auto flex-1">
+                    <table class="w-full text-left text-xs font-mono">
+                        <thead class="text-[11px] text-slate-400 bg-slate-950/70 border-b border-slate-800">
+                            <tr>
+                                <th class="px-3 py-2">#</th>
+                                <th class="px-3 py-2">Mode</th>
+                                <th class="px-3 py-2 text-right">STT</th>
+                                <th class="px-3 py-2 text-right">LLM</th>
+                                <th class="px-3 py-2 text-right">TTS</th>
+                                <th class="px-3 py-2 text-right text-cyan-300">E2E</th>
+                                <th class="px-3 py-2 text-right">Calls</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyBody" class="divide-y divide-slate-800/70 text-slate-300">
+                            <tr>
+                                <td colspan="7" class="px-3 py-8 text-center font-sans text-slate-500">
+                                    Chưa có dữ liệu benchmark.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const els = {
+            modelInfo: document.getElementById('modelInfo'),
+            connBadge: document.getElementById('connBadge'),
+            stageBadge: document.getElementById('stageBadge'),
+            modeCascade: document.getElementById('modeCascade'),
+            modeNative: document.getElementById('modeNative'),
+            splitCommas: document.getElementById('splitCommas'),
+            errorBanner: document.getElementById('errorBanner'),
+            errorText: document.getElementById('errorText'),
+            closeError: document.getElementById('closeError'),
+            waveCanvas: document.getElementById('waveCanvas'),
+            micBtn: document.getElementById('micBtn'),
+            micLabel: document.getElementById('micLabel'),
+            stopBtn: document.getElementById('stopBtn'),
+            uploadBtn: document.getElementById('uploadBtn'),
+            audioFileInput: document.getElementById('audioFileInput'),
+            recTimer: document.getElementById('recTimer'),
+            chatBox: document.getElementById('chatBox'),
+            emptyHint: document.getElementById('emptyHint'),
+            clearChat: document.getElementById('clearChat'),
+            metricModeTag: document.getElementById('metricModeTag'),
+            mStt: document.getElementById('mStt'),
+            mLlm: document.getElementById('mLlm'),
+            mChunk: document.getElementById('mChunk'),
+            mTts: document.getElementById('mTts'),
+            mTotal: document.getElementById('mTotal'),
+            mCalls: document.getElementById('mCalls'),
+            historyBody: document.getElementById('historyBody'),
+            runCount: document.getElementById('runCount'),
+        };
+
+        let currentMode = 'cascade';
+        let ws = null;
+        let isRecording = false;
+        let isBusy = false;
+        let serverDone = true;
+        let historyRows = [];
+
+        // Audio Recording state
+        let recStream = null;
+        let recCtx = null;
+        let recSource = null;
+        let recNode = null;
+        let recMute = null;
+        let recAnalyser = null;
+        let recChunks = [];
+        let recStartMs = 0;
+        let recTimerId = null;
+        let rafId = null;
+
+        // Audio Playback state
+        let playCtx = null;
+        let nextPlayTime = 0;
+        let activeSources = [];
+        let currentPlaybackSr = 24000;
+        let ignoreAudioUntilNextTurn = false;
+
+        // Transcript refs
+        const turnEls = new Map();
+
+        function showError(msg) {
+            els.errorText.textContent = msg;
+            els.errorBanner.classList.remove('hidden');
+        }
+
+        els.closeError.onclick = () => els.errorBanner.classList.add('hidden');
+
+        function setMode(mode) {
+            currentMode = mode;
+            const activeCls = 'px-3 py-1.5 rounded-md text-xs font-medium transition bg-cyan-500/20 text-cyan-300 border border-cyan-500/40';
+            const idleCls = 'px-3 py-1.5 rounded-md text-xs font-medium transition text-slate-400 hover:text-slate-200 border border-transparent';
+            els.modeCascade.className = mode === 'cascade' ? activeCls : idleCls;
+            els.modeNative.className = mode === 'native' ? activeCls : idleCls;
+        }
+
+        els.modeCascade.onclick = () => setMode('cascade');
+        els.modeNative.onclick = () => setMode('native');
+
+        function setStage(stage) {
+            const label = (stage || 'idle').toUpperCase();
+            els.stageBadge.textContent = label;
+            const active = label !== 'IDLE';
+            els.stageBadge.className = active
+                ? 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono bg-cyan-500/15 text-cyan-300 border border-cyan-500/40'
+                : 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono bg-slate-800/80 text-slate-300 border border-slate-700';
+            isBusy = active;
+            els.stopBtn.disabled = !active && activeSources.length === 0;
+        }
+
+        function fmtMs(v) {
+            return v === null || v === undefined ? 'n/a' : `${v} ms`;
+        }
+
+        function appendTurnPlaceholder(turnId, mode) {
+            if (els.emptyHint) els.emptyHint.classList.add('hidden');
+            const wrap = document.createElement('div');
+            wrap.className = 'rounded-lg border border-slate-800 bg-slate-950/70 p-3 flex flex-col gap-2';
+            wrap.innerHTML = `
+        <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+          <span>Turn #${turnId} - ${mode === 'cascade' ? 'Cascade' : 'Native Audio'}</span>
+          <span class="turn-status text-cyan-400">Đang xử lý...</span>
+        </div>
+        <div class="text-xs text-slate-300">
+          <span class="font-mono text-[11px] text-slate-500 uppercase mr-1.5">User:</span>
+          <span class="turn-user text-slate-200 italic">Đang nhận dạng...</span>
+        </div>
+        <div class="text-sm text-slate-100 leading-relaxed">
+          <span class="font-mono text-[11px] text-cyan-500 uppercase mr-1.5">AI:</span>
+          <span class="turn-ai"></span>
+        </div>
+      `;
+            els.chatBox.appendChild(wrap);
+            els.chatBox.scrollTop = els.chatBox.scrollHeight;
+            turnEls.set(turnId, {
+                wrap,
+                status: wrap.querySelector('.turn-status'),
+                user: wrap.querySelector('.turn-user'),
+                ai: wrap.querySelector('.turn-ai'),
+            });
+        }
+
+        els.clearChat.onclick = () => {
+            turnEls.clear();
+            els.chatBox.innerHTML = '<div id="emptyHint" class="text-xs text-slate-500 text-center py-10">Bấm <span class="text-slate-300 font-medium">Bắt đầu nói</span>, <span class="text-slate-300 font-medium">Gửi file WAV/MP3</span> hoặc nhấn <span class="font-mono text-slate-300">Space</span> để chạy lượt test đầu tiên.</div>';
+            els.emptyHint = document.getElementById('emptyHint');
+        };
+
+        function updateMetrics(m) {
+            els.metricModeTag.textContent = `${m.mode === 'cascade' ? 'Cascade' : 'Native'} | split=${m.split_commas ? 1 : 0}`;
+            els.mStt.textContent = fmtMs(m.stt_ms);
+            els.mLlm.textContent = fmtMs(m.llm_ttft_ms);
+            els.mChunk.textContent = fmtMs(m.chunk1_buf_ms);
+            els.mTts.textContent = fmtMs(m.tts_ttfb_ms);
+            els.mTotal.textContent = fmtMs(m.total_e2e_ms);
+            els.mCalls.textContent = String(m.tts_calls ?? '--');
+
+            historyRows.unshift(m);
+            els.runCount.textContent = `${historyRows.length} lượt`;
+            els.historyBody.innerHTML = historyRows.map(r => `
+        <tr class="hover:bg-slate-800/40">
+          <td class="px-3 py-2 text-slate-400">#${r.turn_id}</td>
+          <td class="px-3 py-2">${r.mode === 'cascade' ? 'Cascade' : 'Native'}${r.split_commas ? '*' : ''}</td>
+          <td class="px-3 py-2 text-right">${r.stt_ms ?? '-'}</td>
+          <td class="px-3 py-2 text-right">${r.llm_ttft_ms ?? '-'}</td>
+          <td class="px-3 py-2 text-right">${r.tts_ttfb_ms ?? '-'}</td>
+          <td class="px-3 py-2 text-right font-semibold text-cyan-300">${r.total_e2e_ms ?? '-'}</td>
+          <td class="px-3 py-2 text-right">${r.tts_calls ?? 0}</td>
+        </tr>
+      `).join('');
+        }
+
+        // Config fetch
+        fetch('/api/config')
+            .then(r => r.json())
+            .then(cfg => {
+                els.modelInfo.textContent = `STT: ${cfg.stt_model} | LLM: ${cfg.llm_model} | TTS: ${cfg.tts_model} (${cfg.tts_voice})`;
+                els.splitCommas.checked = Boolean(cfg.default_split_commas);
+            })
+            .catch(() => {
+                els.modelInfo.textContent = 'Không đọc được /api/config';
+            });
+
+        // WebSocket connection
+        function connectWs() {
+            const proto = window.location.protocol === 'https:' ? 'wss' : 'ws';
+            ws = new WebSocket(`${proto}://${window.location.host}/ws`);
+            ws.binaryType = 'arraybuffer';
+
+            ws.onopen = () => {
+                els.connBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Đã kết nối';
+            };
+
+            ws.onclose = () => {
+                els.connBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>Mất kết nối';
+                setStage('idle');
+                setTimeout(connectWs, 2000);
+            };
+
+            ws.onmessage = (ev) => {
+                if (ev.data instanceof ArrayBuffer) {
+                    if (!ignoreAudioUntilNextTurn) playPcmChunk(ev.data);
+                    return;
+                }
+                const msg = JSON.parse(ev.data);
+                const ref = msg.turn_id ? turnEls.get(msg.turn_id) : null;
+
+                switch (msg.type) {
+                    case 'turn_started':
+                        ignoreAudioUntilNextTurn = false;
+                        serverDone = false;
+                        appendTurnPlaceholder(msg.turn_id, msg.mode);
+                        break;
+                    case 'status':
+                        setStage(msg.stage);
+                        if (ref && msg.stage === 'tts') {
+                            ref.status.textContent = `Đang tổng hợp TTS #${msg.chunk_index}...`;
+                        } else if (ref && msg.stage === 'llm') {
+                            ref.status.textContent = 'Đang stream LLM...';
+                        }
+                        break;
+                    case 'user_transcript':
+                        if (ref) {
+                            ref.user.classList.remove('italic');
+                            ref.user.textContent = msg.text || '(Không nhận dạng được lời nói)';
+                        }
+                        break;
+                    case 'llm_delta':
+                        if (ref) {
+                            ref.ai.textContent += msg.text;
+                            els.chatBox.scrollTop = els.chatBox.scrollHeight;
+                        }
+                        break;
+                    case 'audio_format':
+                        currentPlaybackSr = msg.sample_rate || 24000;
+                        break;
+                    case 'metrics':
+                        updateMetrics(msg);
+                        break;
+                    case 'error':
+                        showError(msg.message || 'Lỗi không xác định');
+                        if (ref) {
+                            ref.status.textContent = 'Lỗi';
+                            ref.status.className = 'turn-status text-rose-400';
+                        }
+                        break;
+                    case 'turn_done':
+                        serverDone = true;
+                        if (ref && !msg.error) {
+                            ref.status.textContent = msg.empty ? 'Im lặng' : 'Hoàn tất';
+                            ref.status.className = 'turn-status text-emerald-400';
+                        }
+                        if (activeSources.length === 0) setStage('idle');
+                        break;
+                }
+            };
+        }
+
+        connectWs();
+
+        // Audio playback helpers
+        function ensurePlayCtx() {
+            if (!playCtx || playCtx.state === 'closed') {
+                playCtx = new (window.AudioContext || window.webkitAudioContext)();
+                nextPlayTime = playCtx.currentTime;
+            }
+            if (playCtx.state === 'suspended') {
+                playCtx.resume();
+            }
+        }
+
+        function playPcmChunk(arrayBuffer) {
+            ensurePlayCtx();
+            const int16 = new Int16Array(arrayBuffer);
+            if (int16.length === 0) return;
+            const float32 = new Float32Array(int16.length);
+            for (let i = 0; i < int16.length; i++) float32[i] = int16[i] / 32768;
+
+            const audioBuf = playCtx.createBuffer(1, float32.length, currentPlaybackSr);
+            audioBuf.getChannelData(0).set(float32);
+
+            const src = playCtx.createBufferSource();
+            src.buffer = audioBuf;
+            src.connect(playCtx.destination);
+
+            const now = playCtx.currentTime;
+            if (nextPlayTime < now) nextPlayTime = now + 0.03;
+            src.start(nextPlayTime);
+            nextPlayTime += audioBuf.duration;
+
+            activeSources.push(src);
+            els.stopBtn.disabled = false;
+            els.stageBadge.textContent = 'PLAYING';
+
+            src.onended = () => {
+                activeSources = activeSources.filter(s => s !== src);
+                if (activeSources.length === 0 && serverDone) setStage('idle');
+            };
+        }
+
+        function stopPlayback() {
+            for (const s of activeSources) {
+                try { s.stop(); } catch (_) { }
+            }
+            activeSources = [];
+            if (playCtx) nextPlayTime = playCtx.currentTime;
+        }
+
+        function cancelTurn() {
+            ignoreAudioUntilNextTurn = true;
+            stopPlayback();
+            serverDone = true;
+            if (ws && ws.readyState === WebSocket.OPEN) {
+                ws.send(JSON.stringify({ type: 'cancel' }));
+            }
+            setStage('idle');
+        }
+
+        els.stopBtn.onclick = cancelTurn;
+
+        // Recording helpers
+        function drawIdleWave() {
+            const c = els.waveCanvas;
+            const w = c.width = c.clientWidth;
+            const h = c.height = 68;
+            const ctx = c.getContext('2d');
+            ctx.clearRect(0, 0, w, h);
+            ctx.strokeStyle = 'rgba(100, 116, 139, 0.35)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(0, h / 2);
+            ctx.lineTo(w, h / 2);
+            ctx.stroke();
+        }
+
+        function drawLiveWave() {
+            if (!recAnalyser || !isRecording) return;
+            const c = els.waveCanvas;
+            const w = c.width = c.clientWidth;
+            const h = c.height = 68;
+            const ctx = c.getContext('2d');
+            const data = new Uint8Array(recAnalyser.fftSize);
+            recAnalyser.getByteTimeDomainData(data);
+
+            ctx.clearRect(0, 0, w, h);
+            ctx.strokeStyle = '#22d3ee';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            const slice = w / data.length;
+            for (let i = 0; i < data.length; i++) {
+                const y = (data[i] / 128.0) * (h / 2);
+                if (i === 0) ctx.moveTo(0, y);
+                else ctx.lineTo(i * slice, y);
+            }
+            ctx.stroke();
+            rafId = requestAnimationFrame(drawLiveWave);
+        }
+
+        function mergeFloat32(chunks) {
+            let total = 0;
+            for (const c of chunks) total += c.length;
+            const out = new Float32Array(total);
+            let off = 0;
+            for (const c of chunks) {
+                out.set(c, off);
+                off += c.length;
+            }
+            return out;
+        }
+
+        function downsampleBuffer(buffer, inputRate, targetRate) {
+            if (inputRate === targetRate) return buffer;
+            const ratio = inputRate / targetRate;
+            const newLen = Math.round(buffer.length / ratio);
+            const res = new Float32Array(newLen);
+            let offRes = 0;
+            let offBuf = 0;
+            while (offRes < res.length) {
+                const nextOff = Math.round((offRes + 1) * ratio);
+                let sum = 0, cnt = 0;
+                for (let i = offBuf; i < nextOff && i < buffer.length; i++) {
+                    sum += buffer[i];
+                    cnt++;
+                }
+                res[offRes] = cnt > 0 ? sum / cnt : 0;
+                offRes++;
+                offBuf = nextOff;
+            }
+            return res;
+        }
+
+        function encodeWavPCM16(samples, sampleRate) {
+            const buf = new ArrayBuffer(44 + samples.length * 2);
+            const view = new DataView(buf);
+            const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+            writeStr(0, 'RIFF');
+            view.setUint32(4, 36 + samples.length * 2, true);
+            writeStr(8, 'WAVE');
+            writeStr(12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, 1, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 2, true);
+            view.setUint16(32, 2, true);
+            view.setUint16(34, 16, true);
+            writeStr(36, 'data');
+            view.setUint32(40, samples.length * 2, true);
+            let off = 44;
+            for (let i = 0; i < samples.length; i++, off += 2) {
+                const s = Math.max(-1, Math.min(1, samples[i]));
+                view.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+            }
+            return buf;
+        }
+
+        async function startRecording() {
+            if (!ws || ws.readyState !== WebSocket.OPEN) {
+                showError('WebSocket chưa kết nối tới server.');
+                return;
+            }
+            els.errorBanner.classList.add('hidden');
+            ensurePlayCtx();
+            if (isBusy || activeSources.length > 0) cancelTurn();
+
+            try {
+                recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            } catch (err) {
+                showError(`Không mở được microphone: ${err.message}`);
+                return;
+            }
+
+            recCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 16000 });
+            recSource = recCtx.createMediaStreamSource(recStream);
+            recAnalyser = recCtx.createAnalyser();
+            recAnalyser.fftSize = 1024;
+            recNode = recCtx.createScriptProcessor(4096, 1, 1);
+            recMute = recCtx.createGain();
+            recMute.gain.value = 0;
+
+            recChunks = [];
+            recNode.onaudioprocess = (e) => {
+                if (!isRecording) return;
+                recChunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+            };
+
+            recSource.connect(recAnalyser);
+            recAnalyser.connect(recNode);
+            recNode.connect(recMute);
+            recMute.connect(recCtx.destination);
+
+            isRecording = true;
+            recStartMs = Date.now();
+            els.micLabel.textContent = 'Dừng và gửi';
+            els.micBtn.className = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-rose-500 hover:bg-rose-400 text-white transition shadow-sm';
+            setStage('recording');
+
+            recTimerId = setInterval(() => {
+                const sec = Math.floor((Date.now() - recStartMs) / 1000);
+                const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+                const ss = String(sec % 60).padStart(2, '0');
+                els.recTimer.textContent = `${mm}:${ss}`;
+            }, 250);
+
+            drawLiveWave();
+        }
+
+        async function stopRecordingAndSend() {
+            isRecording = false;
+            clearInterval(recTimerId);
+            cancelAnimationFrame(rafId);
+
+            const inputRate = recCtx ? recCtx.sampleRate : 16000;
+
+            if (recNode) recNode.disconnect();
+            if (recAnalyser) recAnalyser.disconnect();
+            if (recSource) recSource.disconnect();
+            if (recMute) recMute.disconnect();
+            if (recStream) recStream.getTracks().forEach(t => t.stop());
+            if (recCtx) await recCtx.close();
+
+            els.micLabel.textContent = 'Bắt đầu nói';
+            els.micBtn.className = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition shadow-sm';
+            els.recTimer.textContent = '00:00';
+            drawIdleWave();
+
+            const merged = mergeFloat32(recChunks);
+            const pcm16k = downsampleBuffer(merged, inputRate, 16000);
+            if (pcm16k.length < 4000) {
+                setStage('idle');
+                showError('Đoạn ghi âm quá ngắn (dưới 0.25 giây).');
+                return;
+            }
+
+            const wavBuf = encodeWavPCM16(pcm16k, 16000);
+            ws.send(JSON.stringify({
+                type: 'start_turn',
+                mode: currentMode,
+                split_commas: els.splitCommas.checked,
+            }));
+            ws.send(wavBuf);
+        }
+
+        function toggleRecording() {
+            if (isRecording) stopRecordingAndSend();
+            else startRecording();
+        }
+
+        els.micBtn.onclick = toggleRecording;
+
+        async function sendAudioFile(file) {
+            if (!ws || ws.readyState !== WebSocket.OPEN) {
+                showError('WebSocket chưa kết nối tới server.');
+                return;
+            }
+            if (isRecording) {
+                showError('Đang ghi âm, hãy dừng ghi trước khi gửi file.');
+                return;
+            }
+            els.errorBanner.classList.add('hidden');
+            ensurePlayCtx();
+
+            let decodeCtx = null;
+            try {
+                const arrBuf = await file.arrayBuffer();
+                decodeCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const decoded = await decodeCtx.decodeAudioData(arrBuf);
+
+                const mono = new Float32Array(decoded.length);
+                const chCount = decoded.numberOfChannels;
+                for (let ch = 0; ch < chCount; ch++) {
+                    const chData = decoded.getChannelData(ch);
+                    for (let i = 0; i < decoded.length; i++) mono[i] += chData[i] / chCount;
+                }
+
+                const pcm16k = downsampleBuffer(mono, decoded.sampleRate, 16000);
+                if (pcm16k.length < 4000) {
+                    showError('File âm thanh quá ngắn (dưới 0.25 giây).');
+                    return;
+                }
+
+                const wavBuf = encodeWavPCM16(pcm16k, 16000);
+                if (isBusy || activeSources.length > 0) cancelTurn();
+                ws.send(JSON.stringify({
+                    type: 'start_turn',
+                    mode: currentMode,
+                    split_commas: els.splitCommas.checked,
+                }));
+                ws.send(wavBuf);
+            } catch (err) {
+                showError(`Không đọc được file âm thanh: ${err.message}`);
+            } finally {
+                if (decodeCtx) await decodeCtx.close();
+            }
+        }
+
+        els.uploadBtn.onclick = () => {
+            ensurePlayCtx();
+            els.audioFileInput.click();
+        };
+
+        els.audioFileInput.onchange = (e) => {
+            const file = e.target.files && e.target.files[0];
+            e.target.value = '';
+            if (file) sendAudioFile(file);
+        };
+
+        window.addEventListener('keydown', (e) => {
+            const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+            if (e.code === 'Space' && !e.repeat && tag !== 'input' && tag !== 'textarea' && tag !== 'button') {
+                e.preventDefault();
+                toggleRecording();
+            }
+        });
+
+        window.addEventListener('resize', () => { if (!isRecording) drawIdleWave(); });
+        drawIdleWave();
+    </script>
+</body>
+
+</html>

@@ -263,3 +263,137 @@ Vượt NAT, Firewall và Reverse Proxy dễ dàng: Bạn có thể cấu hình 
 Tận dụng sẵn bảo mật web: Chạy qua HTTPS (TLS), hỗ trợ xác thực HTTP Basic Auth, Digest hoặc OAuth/Token.
 
 Ứng dụng rộng rãi: Là nền tảng đồng bộ của Nextcloud, ownCloud, công cụ sao lưu rclone và nhiều dòng NAS. Ngoài ra, hai chuẩn mở rộng rất phổ biến từ WebDAV là CalDAV (đồng bộ lịch) và CardDAV (đồng bộ danh bạ).
+
+# ---CA
+1. CA (Certificate Authority) là gì?
+Trong TLS, mỗi máy chủ có một cặp khóa mật mã: Public Key (công khai) và Private Key (giữ bí mật). Nếu ai cũng tự tạo được một cặp khóa rồi tự nhận mình là google.com, người dùng sẽ dễ dính tấn công giả mạo (Man-in-the-Middle).
+
+CA (Certificate Authority - Tổ chức cấp phát chứng chỉ) là bên thứ ba đáng tin cậy giải quyết vấn đề này bằng cách ký xác nhận danh tính vào Public Key của bạn, tạo ra một chứng chỉ số X.509 (TLS Certificate).
+
+Quy trình cấp phát chứng chỉ (bên trái)
+Tạo cặp khóa (Key-Pair Generation): Máy chủ (Applicant) tự sinh Private Key (Kept Secret) — khóa này thường không rời khỏi máy chủ — và Public Key (Exported).
+
+Gửi yêu cầu (CSR): Máy chủ tạo file CSR (Certificate Signing Request) chứa Public Key và thông tin định danh (tên miền, tổ chức), rồi gửi lên bộ phận xác minh (Registration Authority).
+
+Ký chứng chỉ (Issuance): Sau khi xác minh bạn thực sự kiểm soát tên miền hoặc danh tính đó, CA dùng Private Key của CA ký vào chứng chỉ để tạo ra Leaf Certificate (X.509).
+
+Chuỗi tin cậy 3 tầng (ở giữa)
+Thay vì dùng thẳng khóa gốc để ký mọi chứng chỉ mỗi ngày, hệ thống PKI thường tách thành 3 tầng để giảm thiểu rủi ro nếu một khóa bị lộ:
+
+Tier 1 — Offline Root CA (Trust Anchor): Gốc tin cậy cao nhất, chứng chỉ tự ký (Root CA Certificate (Self-Signed)). Khóa bí mật của Root CA thường được khóa trong thiết bị phần cứng chuyên dụng (HSM) và ngắt mạng (offline), chỉ bật lên để ký cho Intermediate CA.
+
+Tier 2 — Intermediate CA: CA trung gian được Root CA ký bảo chứng (Intermediate Certificate). Tầng này trực tiếp ký cấp phát chứng chỉ cho các website/thiết bị. Nếu Intermediate CA bị xâm nhập, Root CA có thể thu hồi nó mà không làm sụp đổ toàn bộ hệ thống tin cậy.
+
+Tier 3 — Leaf Certificate (X.509): Chứng chỉ cuối cùng cài trên máy chủ web hoặc thiết bị Client.
+Cách Client xác minh và kiểm tra thu hồi (bên phải)
+Kho tin cậy cài sẵn (Pre-Installed Trust Store): Hệ điều hành (Windows, Linux, macOS, Android, iOS) và trình duyệt cài sẵn danh sách chứng chỉ của các Root CA uy tín trên thế giới.
+
+Dò ngược chuỗi tin cậy (Certification Path Validation): Khi Client (Relying Client) kết nối tới server, nó kiểm tra chữ ký của Leaf Certificate → lần ngược lên Intermediate Certificate → kiểm tra xem gốc có nằm trong Pre-Installed Trust Store hay không. Nếu hợp lệ và tên miền/thời hạn khớp, kết nối mới được tin tưởng.
+
+Kiểm tra thu hồi (OCSP / CRL Revocation Check): Đề phòng trường hợp Private Key bị lộ trước khi chứng chỉ hết hạn, Client (hoặc Server thông qua OCSP Stapling) có thể kiểm tra xem chứng chỉ đang ở trạng thái tốt (Good) hay đã bị thu hồi (Revoked).
+
+# ---mTLS
+2. mTLS (Mutual TLS) là gì?
+Ở TLS thông thường (1 chiều) khi lướt web HTTPS, chỉ có Client xác minh Server (trình duyệt kiểm tra xem ngân hàng có phải hàng thật không). Phía Server hoàn toàn không biết Client là ai ở tầng TLS — nó buộc phải dựa vào các cơ chế tầng ứng dụng (mật khẩu, API Key, Cookie, JWT) ở bên trong để xác thực người dùng.
+
+mTLS (Mutual TLS - TLS xác thực hai chiều) bổ sung thêm bước ngược lại: cả Server lẫn Client đều phải xuất trình chứng chỉ số và xác minh lẫn nhau trước khi bất kỳ dữ liệu ứng dụng nào được gửi đi.
+
+Sơ đồ minh họa rõ 3 kịch bản giữa máy chủ Bob và hai client Alice (hợp lệ) / Eve (kẻ mạo danh):
+
+Cột trái (TLS): Eve chỉ cần hỏi "I'm looking for Bob". Bob trả chứng chỉ "I'm Bob, here's my cert" nhưng không hề kiểm tra danh tính của Eve.
+
+Cột giữa (mTLS - từ chối): Eve cố tình giả danh "I'm Alice looking for Bob, here's my cert", nhưng Bob đối chiếu chứng chỉ thấy không hợp lệ liền từ chối ngay: "You are not Alice, go away!".
+
+Cột phải (mTLS - thành công): Alice xuất trình đúng chứng chỉ hợp lệ; Bob xác nhận và gửi lại chứng chỉ của mình: "Hi Alice, your cert looks good! I'm Bob, here's my cert".
+
+Diễn biến thực tế trong TLS 1.3 Handshake
+(Ở sơ đồ minh họa trên, thứ tự bong bóng thoại mang tính trực quan hóa ý tưởng 2 chiều; còn ở tầng gói tin thực tế của TLS 1.3, phía Server sẽ chủ động yêu cầu trước):
+
+Server gửi yêu cầu: Ngoài Certificate và CertificateVerify của chính mình, Server gửi thêm gói tin CertificateRequest yêu cầu Client phải nộp chứng chỉ.
+
+Client nộp chứng chỉ và ký xác minh: Client kiểm tra chứng chỉ của Server trước, rồi gửi lại Certificate (chứng chỉ của Client) kèm CertificateVerify — một chữ ký số được tạo bằng Private Key của Client trên nội dung bắt tay. Nhờ vậy, kể cả khi ai đó trộm được file chứng chỉ công khai (.crt) của Client, họ vẫn khó giả mạo nếu không nắm Private Key tương ứng.
+
+Server đối chiếu với CA: Server dùng chứng chỉ CA đã cấu hình sẵn để kiểm tra chữ ký trên chứng chỉ của Client và kiểm tra chữ ký CertificateVerify. Hợp lệ thì mới hoàn tất (Finished) và chuyển sang trao đổi dữ liệu đã mã hóa.
+
+# --- IDS
+1. IDS (Intrusion Detection System) — Hệ thống phát hiện xâm nhập
+IDS là hệ thống theo dõi liên tục lưu lượng mạng hoặc hoạt động trên máy chủ để tìm dấu hiệu tấn công, quét lỗ hổng hay hành vi vi phạm chính sách, sau đó gửi cảnh báo cho người quản trị (thường không tự chặn kết nối).
+
+Nhìn vào sơ đồ trên, điểm khác nhau lớn nhất giữa IDS và người anh em chủ động hơn là IPS (Intrusion Prevention System) nằm ở vị trí nối dây:
+
+Bên trái (IDS): Đứng tách nhánh (out-of-band) cạnh Switch (thường nhận bản sao gói tin qua Port Mirroring hoặc thiết bị TAP). Lưu lượng tới E-mail Server và Web Server không đi xuyên qua IDS, nên nếu IDS bị quá tải cũng khó làm rớt mạng — nó chỉ phân tích và báo về Management System.
+
+Bên phải (IPS): Đứng nối tiếp (inline) ngay giữa Firewall và Switch. Mọi gói tin đều phải chui qua IPS, giúp nó chủ động ngắt (drop) kết nối độc hại tức thì, nhưng đổi lại nếu cấu hình nhầm (false positive) có thể chặn nhầm cả người dùng thật hoặc gây nghẽn cổ chai.
+
+2 loại IDS phổ biến
+NIDS (Network-based IDS): Đặt tại các nút mạng để phân tích gói tin TCP/UDP/HTTP/DNS đi qua (ví dụ: Suricata, Snort, Zeek). Ưu điểm là quan sát được cả lưu lượng từ nhiều thiết bị cùng lúc, nhưng bị hạn chế với dữ liệu mã hóa TLS nếu không giải mã trung gian.
+
+HIDS (Host-based IDS): Cài trực tiếp dạng agent trên từng máy chủ để đọc log hệ thống, tiến trình, lời gọi hệ thống (syscalls) và kết nối cục bộ (ví dụ: Wazuh, OSSEC). Phù hợp bổ trợ khi lưu lượng mạng đã mã hóa HTTPS.
+
+2 cách phát hiện
+Dựa trên chữ ký (Signature-based): Đối chiếu gói tin/hành vi với kho mẫu tấn công đã biết trước (như mẫu SQL Injection, shellcode, dò quét Nmap). Độ chính xác thường cao và ít báo động giả, nhưng dễ bỏ sót tấn công mới (Zero-day).
+
+Dựa trên bất thường (Anomaly-based): Học "thói quen bình thường" (baseline) của hệ thống rồi cảnh báo khi có độ lệch lớn (ví dụ: một web server bình thường chỉ nhận kết nối cổng 443 bỗng nhiên mở kết nối ngược ra một IP lạ ở cổng 4444). Có thể phát hiện mối đe dọa mới nhưng cũng dễ gây nhiễu nếu lưu lượng biến động.
+
+# --- FIM
+2. FIM (File Integrity Monitoring) — Giám sát tính toàn vẹn tệp tinFIM là cơ chế liên tục kiểm tra xem các tệp tin, cấu hình và thư viện quan trọng trên hệ thống có bị tạo mới, chỉnh sửa, xóa hoặc đổi quyền truy cập ngoài ý muốn hay không.Theo luồng trên sơ đồ:Ban đầu, trạng thái chuẩn (Original state of the file) trên thiết bị (Device) được ghi nhận và lưu vào Database làm đường cơ sở (Baseline) — bao gồm giá trị băm mật mã (thường là SHA-256), kích thước file, quyền sở hữu (uid/gid), quyền truy cập (chmod) và dấu thời gian.Trong quá trình vận hành, Agent theo dõi trạng thái hiện tại (Present state of the file) rồi gửi lên cơ sở dữ liệu (Current file status uploaded).Nếu mã băm hoặc thuộc tính sai khác so với baseline ban đầu, kết quả phân tích (Final analyzed output) sẽ được đẩy lên User Interface dưới dạng cảnh báo (một số hệ thống còn ghi lại cả ai/tiến trình nào vừa sửa file và đoạn nội dung thay đổi).
+
+Cơ chế theo dõi trên Linux & Công cụ thường gặp
+Quét định kỳ (Scheduled Polling): Chạy theo lịch (ví dụ cron) để băm lại toàn bộ danh sách file rồi so sánh. Cách này nhẹ nhưng có độ trễ phát hiện (ví dụ kẻ tấn công sửa xong xóa dấu vết giữa 2 lần quét có thể không thấy).
+
+Theo dõi thời gian thực (Real-time): Bắt trực tiếp sự kiện từ Linux Kernel thông qua inotify, auditd hoặc eBPF để cảnh báo gần như tức thì ngay khi file bị chạm vào.
+
+Các vị trí nên ưu tiên canh giữ trên server Linux: /etc/passwd, /etc/shadow, /etc/ssh/sshd_config, ~/.ssh/authorized_keys, /etc/nginx/, /etc/cron*, các file thực thi hệ thống (/bin, /sbin, /usr/bin) và thư mục mã nguồn web (đề phòng hacker chèn webshell).
+
+Công cụ phổ biến: AIDE (nhẹ, chạy định kỳ, hợp máy cấu hình nhỏ), Tripwire, auditd (có sẵn trên Linux), và mô-đun syscheck tích hợp trong Wazuh (vừa làm HIDS vừa làm FIM).
+
+# ---DFIR
+DFIR kết hợp hai mảng đi liền nhau ngay khi hệ thống nghi ngờ hoặc xác nhận đã bị xâm nhập:
+
+IR (Incident Response — Ứng phó sự cố): Ưu tiên tốc độ để khoanh vùng, ngăn thiệt hại lan rộng, dọn sạch mối đe dọa và khôi phục dịch vụ.
+
+DF (Digital Forensics — Pháp y số): Ưu tiên tính chính xác và toàn vẹn của bằng chứng để dựng lại dòng thời gian (timeline), trả lời 4 câu hỏi: kẻ tấn công vào bằng đường nào, làm gì bên trong, có lấy dữ liệu hay cài cửa hậu (backdoor) không, và thời điểm xảy ra là khi nào.
+
+Sơ đồ trên mô tả vòng đời 4 bước kinh điển của khung ứng phó sự cố NIST:
+
+Preparation (Chuẩn bị): Thiết lập trước logging tập trung, backup ngoại vi, công cụ điều tra, kế hoạch cô lập mạng và phân công người xử lý trước khi sự cố xảy ra.
+
+Detection & Analysis (Phát hiện và Phân tích): Tiếp nhận cảnh báo từ IDS/FIM/log, xác minh đây là tấn công thật hay báo động giả, đánh giá phạm vi ảnh hưởng và thu thập bằng chứng.
+
+Containment, Eradication & Recovery (Cô lập, Loại bỏ và Khôi phục): Cắt kết nối để chặn lây lan, gỡ bỏ mã độc/tài khoản lạ, vá lỗ hổng gốc, sau đó khôi phục hệ thống từ bản backup sạch và theo dõi sát. (Mũi tên vòng lặp quay lại bước 2 cho thấy trong lúc cô lập, nếu phát hiện thêm dấu hiệu mới thì phải quay lại phân tích tiếp).
+
+Post-Incident Activity (Hậu sự cố / Rút kinh nghiệm): Tổng hợp báo cáo nguyên nhân gốc rễ, cập nhật thêm rule cho IDS/FIM và quay ngược lại siết chặt khâu Preparation để tránh lặp lại đúng lỗi cũ.    
+
+# --- WAF
+Tường lửa mạng truyền thống (Network Firewall như ufw hay iptables) chỉ kiểm tra ở Layer 3/4 (IP nguồn, IP đích, Port). Nếu bạn mở cổng 443 cho web server, tường lửa mạng thường phải cho gói tin đi qua vì đúng cổng hợp lệ — kể cả khi bên trong chứa mã độc tấn công website.
+
+WAF hoạt động ở Layer 7 (HTTP/HTTPS): nó giải mã và phân tích trực tiếp nội dung request (URL, headers, cookies, query string, JSON/form body) để nhận diện và chặn các cuộc tấn công nhắm vào ứng dụng web trước khi request kịp chạm tới Backend.
+
+Nhìn vào luồng xử lý hai lớp trên sơ đồ:
+
+Layer 1: Rule-based: CLIENT gửi HTTP request vào WAF. Lớp đầu tiên đối chiếu nhanh theo các bộ quy tắc có sẵn (phổ biến nhất là OWASP CRS — Core Rule Set) để chặn các mẫu tấn công quen thuộc như SQLI (SQL Injection), XSS (Cross-Site Scripting)... Nếu vi phạm (CHẶN? → Yes), WAF trả ngay mã Return 403 (403 Forbidden).
+
+Layer 2: Machine Learning: Với các request chưa khớp rule cứng nhưng có dấu hiệu khả nghi hoặc bị làm rối (Request (Obfuscated/Suspicious)), các WAF hiện đại có thể trích xuất đặc trưng (như TF-IDF n-grams, độ dài, entropy, cờ HTTP...) rồi đưa qua WAF ML Detection Engine để phát hiện payload cố tình lách rule (obfuscated payload). Request bình thường (Normal) được CHO PHÉP (200 OK) đi vào Web Application; request bị đánh giá là Attack sẽ bị CHẶN và trả về 403 Forbidden.
+
+SQL Injection (SQLi): Chèn câu lệnh SQL độc hại để đọc hoặc sửa dữ liệu trong database.
+
+Cross-Site Scripting (XSS): Chèn mã JavaScript độc hại chạy trên trình duyệt người dùng.
+
+Path Traversal / Command Injection: Cố đọc file hệ thống (như ../../etc/passwd) hoặc thực thi lệnh shell thông qua tham số web.
+
+Bot độc hại & Brute-force: Giới hạn tần suất gửi request (Rate Limiting) vào trang đăng nhập hoặc endpoint API.
+
+# --- Honeypot
+Trong bảo mật, người ta thường nhắc tới Honeypot (rất hay bị gõ nhầm thành honeyport), nhưng thực tế Honeyport cũng là một thuật ngữ chuyên biệt. Cả hai đều theo nguyên tắc: tạo ra một mục tiêu giả không phục vụ người dùng thật, nên bất kỳ kết nối nào chạm vào đều đáng bị coi là tín hiệu cảnh báo cao.
+
+Honeypot: Hệ thống hoặc dịch vụ giả lập có chủ đích (máy chủ SSH, trang đăng nhập admin, database, camera IoT giả...) trông như đang tồn tại lỗ hổng để thu hút kẻ tấn công tương tác. Mục tiêu là phát hiện sớm, câu giờ và thu thập dấu vết (IP, payload, công cụ và kỹ thuật tấn công — phục vụ phân tích IDS/DFIR).
+
+Honeyport: Là một dạng honeypot tối giản ở cấp cổng mạng (Port). Nó không giả lập nguyên giao diện web hay shell Linux phức tạp, mà chỉ mở lắng nghe trên một vài port TCP/UDP không sử dụng (ví dụ mở giả cổng 23 Telnet, 445 SMB, 3389 RDP). Khi có kẻ quét mạng (như chạy nmap) chạm vào cổng đó, công cụ Honeyport lập tức ghi log cảnh báo hoặc kích hoạt rule firewall tự động chặn IP nguồn.
+
+Bên ngoài Firewall (hướng thẳng ra Internet): Đứng ngang hàng đón lưu lượng từ Attacker để thu thập mẫu quét tự động, botnet và các kiểu khai thác mới trên Internet mà không ảnh hưởng tới tài nguyên nội bộ.
+
+Bên trong mạng (khu vực máy chủ Mail, DNS, Web hoặc cạnh nhánh Internal Network và Servers): Đóng vai trò bẫy phát hiện di chuyển ngang (Lateral Movement). Khi kẻ xâm nhập đã vượt qua tường lửa ngoài và bắt đầu dò tìm máy chủ trong mạng LAN, chạm vào Honeypot nội bộ sẽ lập tức làm lộ vị trí vì lưu lượng nghiệp vụ bình thường gần như không có lý do gửi tới đó.
+
+Tương tác thấp (Low-interaction — bao gồm Honeyport): Chỉ lắng nghe port hoặc giả lập phản hồi cơ bản của giao thức (ví dụ: Cowrie giả lập SSH/Telnet, OpenCanary giả lập đồng thời nhiều cổng dịch vụ nhẹ). Ưu điểm là tốn ít tài nguyên, dễ dựng và rủi ro kẻ tấn công thoát ra chiếm máy thật thấp hơn.
+
+Tương tác cao (High-interaction): Dựng hẳn máy ảo/hệ điều hành gần như thật để kẻ tấn công tự do gõ lệnh và tải công cụ vào. Thu thập được dữ liệu phân tích sâu hơn nhiều, nhưng đòi hỏi cô lập và giám sát rất chặt để không bị lợi dụng làm bàn đạp tấn công hệ thống khác.
