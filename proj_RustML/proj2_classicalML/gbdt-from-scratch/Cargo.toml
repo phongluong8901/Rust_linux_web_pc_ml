@@ -1,0 +1,8 @@
+[package]
+name = "gbdt-from-scratch"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Chia việc tìm điểm cắt tốt nhất trên các cột đặc trưng chạy song song đa nhân CPU
+rayon = "1"

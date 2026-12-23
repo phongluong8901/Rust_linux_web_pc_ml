@@ -1,0 +1,10 @@
+[package]
+name = "streaming-feature-store"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Runtime bất đồng bộ: cung cấp task, channel (mpsc), timer (sleep/interval)
+tokio = { version = "1", features = ["full"] }
+# Lõi Polars để tính thống kê trên cửa sổ trượt (Series::mean, Series::std)
+polars = { version = "0.44", features = ["lazy"] }

@@ -1,0 +1,15 @@
+[package]
+name = "burn-mnist-cnn"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+# Mặc định chạy trên CPU (NdArray) để biên dịch nhanh
+default = ["cpu"]
+cpu = ["burn/ndarray"]
+# Bật cờ này để chuyển toàn bộ mạng CNN sang chạy trên GPU (Vulkan/DX12/Metal)
+gpu = ["burn/wgpu"]
+
+[dependencies]
+# Luôn bật "autodiff" để có lan truyền ngược (backward)
+burn = { version = "0.16", default-features = false, features = ["std", "autodiff"] }

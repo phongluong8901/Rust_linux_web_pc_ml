@@ -1,0 +1,10 @@
+[package]
+name = "capstone-disasm-cli"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Parse cấu trúc PE/ELF để lấy kiến trúc, image base, entry point và bảng section
+goblin = "0.9"
+# Binding Rust cho thư viện tháo gỡ mã máy Capstone (tự biên dịch lõi C đi kèm)
+capstone = "0.12"

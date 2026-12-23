@@ -1,0 +1,12 @@
+[package]
+name = "yolo-bytetrack-counter"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# ONNX Runtime cho Rust: tự động tải thư viện nhị phân ONNX Runtime khi biên dịch
+ort = { version = "2.0.0-rc.9", default-features = false, features = ["std", "ndarray", "load-dynamic"] }
+# Xử lý ảnh (đọc/ghi PNG/JPG, resize, vẽ khung)
+image = "0.25"
+# Mảng đa chiều khớp với ort 2.0
+ndarray = "0.16"

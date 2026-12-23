@@ -1,0 +1,14 @@
+[package]
+name = "linux-mini-sandbox"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Thiết lập giới hạn tài nguyên tiến trình (setrlimit)
+nix = { version = "0.29", features = ["resource"] }
+# Kiểm soát truy cập hệ thống tệp ở tầng kernel (Landlock LSM - không cần quyền root)
+landlock = "0.4"
+# [M] Biên dịch và nạp bộ lọc seccomp-bpf thuần Rust
+seccompiler = "0.4"
+# [M] Lấy hằng số mã syscall (SYS_ptrace, SYS_socket...) và mã lỗi EPERM
+libc = "0.2"

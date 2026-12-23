@@ -1,0 +1,9 @@
+[package]
+name = "arrow-zero-copy-loader"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Cùng phiên bản major (53) để các kiểu RecordBatch / Schema khớp nhau 100%
+arrow = "53"
+parquet = "53"

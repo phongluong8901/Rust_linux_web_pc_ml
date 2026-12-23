@@ -1,0 +1,17 @@
+[package]
+name = "bin-triage-inspector"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Parse cấu trúc nhị phân PE, ELF, Mach-O thuần Rust
+goblin = "0.9"
+# Băm SHA-256 định danh mẫu binary
+sha2 = "0.10"
+# Ánh xạ tệp thực thi trực tiếp vào bộ nhớ (zero-copy)
+memmap2 = "0.9"
+# [M] Lọc IOC (URL, IPv4, Registry) từ chuỗi rút trích
+regex = "1"
+# [M] Xuất báo cáo triage định dạng JSON
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

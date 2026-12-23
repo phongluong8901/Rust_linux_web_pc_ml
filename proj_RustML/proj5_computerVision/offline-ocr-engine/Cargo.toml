@@ -1,0 +1,11 @@
+[package]
+name = "offline-ocr-engine"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ort = { version = "2.0.0-rc.9", default-features = false, features = ["std", "ndarray", "load-dynamic"] }
+image = "0.25"
+# Thư viện xử lý ảnh cổ điển: thresholding, connected components, vẽ khung hình học
+imageproc = "0.25"
+ndarray = "0.16"

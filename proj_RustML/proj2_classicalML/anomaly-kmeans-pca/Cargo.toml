@@ -1,0 +1,14 @@
+[package]
+name = "anomaly-kmeans-pca"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Lõi Linfa: cung cấp DatasetBase và các trait Fit / Predict
+linfa = "0.7"
+# Chứa thuật toán gom cụm K-Means và DBSCAN
+linfa-clustering = "0.7"
+# Chứa thuật toán giảm chiều PCA
+linfa-reduction = "0.7"
+# Khớp phiên bản ndarray 0.15 với linfa 0.7
+ndarray = "0.15"

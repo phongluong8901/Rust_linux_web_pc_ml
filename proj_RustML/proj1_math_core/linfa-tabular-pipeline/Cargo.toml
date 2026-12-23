@@ -1,0 +1,18 @@
+[package]
+name = "linfa-tabular-pipeline"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Lõi của Linfa: cung cấp Dataset, trait Fit/Predict và các hàm đánh giá (r2, confusion_matrix)
+linfa = "0.7"
+# Mô hình Hồi quy tuyến tính (Linear Regression)
+linfa-linear = "0.7"
+# Mô hình Hồi quy Logistic (phân loại nhị phân)
+linfa-logistic = "0.7"
+# Tiền xử lý & chuẩn hóa dữ liệu (StandardScaler / MinMaxScaler)
+linfa-preprocessing = "0.7"
+# BẮT BUỘC dùng 0.15 để khớp phiên bản nội bộ của linfa 0.7
+ndarray = "0.15"
+# [M] Mô hình Support Vector Machine (hỗ trợ nhân tuyến tính, đa thức và RBF/Gaussian)
+linfa-svm = "0.7"

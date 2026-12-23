@@ -1,0 +1,11 @@
+[package]
+name = "polars-etl-pipeline"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Bật các tính năng cốt lõi:
+# - "lazy"   : kích hoạt LazyFrame & Query Optimizer (Predicate/Projection Pushdown)
+# - "parquet": đọc/ghi định dạng Apache Parquet tốc độ cao
+# - "csv"    : hỗ trợ đọc/ghi CSV khi cần
+polars = { version = "0.44", features = ["lazy", "parquet", "csv"] }

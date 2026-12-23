@@ -1,0 +1,10 @@
+[package]
+name = "candle-llama-cli"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+candle-core = "0.8"
+candle-nn = "0.8"
+candle-transformers = "0.8"
+rand = "0.8"

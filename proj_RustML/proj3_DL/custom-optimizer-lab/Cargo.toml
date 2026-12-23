@@ -1,0 +1,8 @@
+[package]
+name = "custom-optimizer-lab"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Chỉ cần lõi candle-core để lấy Tensor, Var và Autograd (.backward())
+candle-core = "0.8"

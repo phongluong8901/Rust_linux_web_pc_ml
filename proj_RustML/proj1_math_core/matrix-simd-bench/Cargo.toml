@@ -1,0 +1,10 @@
+[package]
+name = "matrix-simd-bench"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Thư viện mảng đa chiều chuẩn của Rust (tương đương NumPy)
+ndarray = "0.16"
+# Thư viện đại số tuyến tính thuần Rust tối ưu sâu SIMD (AVX2/AVX-512/NEON)
+faer = "0.20"

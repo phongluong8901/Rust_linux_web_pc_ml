@@ -1,0 +1,17 @@
+[package]
+name = "git-secret-scanner"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Duyệt đệ quy cây thư mục mã nguồn
+walkdir = "2"
+# Xử lý song song nhiều tệp trên toàn bộ nhân CPU
+rayon = "1"
+# Lọc nhanh từ khóa nghi ngờ trước khi chạy Regex nặng
+aho-corasick = "1"
+# Trích xuất chính xác định dạng các loại API key / Private key
+regex = "1"
+# [M] Xuất báo cáo JSON cho pipeline CI/CD
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

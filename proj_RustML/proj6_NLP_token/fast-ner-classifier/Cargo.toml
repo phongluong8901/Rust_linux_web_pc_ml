@@ -1,0 +1,9 @@
+[package]
+name = "fast-ner-classifier"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ort = { version = "2.0.0-rc.9", default-features = false, features = ["std", "ndarray", "load-dynamic"] }
+# Crate chính chủ Hugging Face để nạp trực tiếp `tokenizer.json` tốc độ cao
+tokenizers = { version = "0.20", default-features = false, features = ["onig"] }

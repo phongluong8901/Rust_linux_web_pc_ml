@@ -1,0 +1,16 @@
+[package]
+name = "mini-yara-scanner"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Ánh xạ file nhị phân vào bộ nhớ (zero-copy)
+memmap2 = "0.9"
+# Khớp đồng thời nhiều chuỗi văn bản trong 1 lần duyệt
+aho-corasick = "1"
+# Khớp Regex trực tiếp trên mảng byte (hỗ trợ cả file nhị phân không phải UTF-8)
+regex = "1"
+# Quét song song nhiều tệp trên toàn bộ nhân CPU
+rayon = "1"
+# Duyệt đệ quy thư mục mục tiêu
+walkdir = "2"

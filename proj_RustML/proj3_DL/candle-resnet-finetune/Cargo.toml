@@ -1,0 +1,10 @@
+[package]
+name = "candle-resnet-finetune"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Lõi Tensor, Autograd và hỗ trợ đọc/ghi file .safetensors của Hugging Face Candle
+candle-core = "0.8"
+# Các lớp mạng nơ-ron (Conv2d, Linear, Loss, AdamW, VarMap, VarBuilder)
+candle-nn = "0.8"
