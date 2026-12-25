@@ -1,0 +1,15 @@
+{
+  "endpoint": "http://127.0.0.1:11434/v1/chat/completions",
+  "model": "qwen2.5:1.5b",
+  "concurrency": 4,
+  "total_requests": 16,
+  "success_requests": 16,
+  "total_tokens": 1024,
+  "throughput_tok_per_sec": 14.856615812064506,
+  "ttft_p50_ms": 12232.8575,
+  "ttft_p95_ms": 12906.52,
+  "ttft_p99_ms": 16698.448200000003,
+  "tpot_p50_ms": 59.636919047619045,
+  "tpot_p95_ms": 66.26790793650794,
+  "tpot_p99_ms": 68.3249634920635
+}

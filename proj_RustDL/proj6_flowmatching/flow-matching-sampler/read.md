@@ -1,0 +1,1 @@
+Bước 2: Code hoàn chỉnh (src/main.rs)Khác với DDPM đi theo đường cong nhiễu phức tạp (cần 50–1000 bước), Rectified Flow / Flow Matching học một đường thẳng nối trực tiếp từ nhiễu $x_0 \sim \mathcal{N}(0, I)$ tới ảnh thật $x_1$. Nhờ quỹ đạo thẳng, bộ giải ODE (Euler và Midpoint) chỉ cần 5 bước là sinh được ảnh sắc nét.

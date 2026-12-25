@@ -1,0 +1,2 @@
+Bước 2: Code hoàn chỉnh (src/main.rs)
+Thay vì gọi nn::Lstm có sẵn, ta tự cài tay từng cổng của LSTM (Forget, Input, Candidate, Output) và GRU (Reset, Update, Candidate) rồi lắp vào kiến trúc Encoder-Decoder Seq2Seq để giải bài toán dự báo đa bước chuỗi thời gian (nhìn 12 bước quá khứ của sóng tổng hợp -> dự đoán nối tiếp 6 bước tương lai) và so sánh trực tiếp LSTM vs GRU.

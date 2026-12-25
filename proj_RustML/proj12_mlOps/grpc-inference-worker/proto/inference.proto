@@ -1,0 +1,35 @@
+syntax = "proto3";
+package inference.v1;
+
+service InferenceWorker {
+  rpc Predict (PredictRequest) returns (PredictResponse);
+  rpc ReloadModel (ReloadRequest) returns (ReloadResponse);
+  rpc SetTrafficSplit (TrafficSplitRequest) returns (ReloadResponse);
+}
+
+message PredictRequest {
+  string model_name = 1;
+  string version = 2; // Để trống để dùng A/B routing tự động
+  repeated float features = 3;
+}
+
+message PredictResponse {
+  string version_used = 1;
+  repeated float scores = 2;
+  double latency_ms = 3;
+}
+
+message ReloadRequest {
+  string version = 1;
+  string onnx_path = 2;
+  float weight_scale = 3;
+}
+
+message ReloadResponse {
+  bool ok = 1;
+  string message = 2;
+}
+
+message TrafficSplitRequest {
+  float v2_ratio = 1; // 0.0 .. 1.0
+}

@@ -1,0 +1,8 @@
+[package]
+name = "rwkv-linear-attention"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+candle-core = "0.11.1"
+candle-nn = "0.11.1"

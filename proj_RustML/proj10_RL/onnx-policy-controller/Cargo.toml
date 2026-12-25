@@ -1,0 +1,8 @@
+[package]
+name = "onnx-policy-controller"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ort = { version = "2.0.0-rc.9", default-features = false, features = ["std", "ndarray", "load-dynamic"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync"] }

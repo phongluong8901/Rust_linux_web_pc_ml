@@ -1,0 +1,3 @@
+Sang Dự án 2.2: unet-image-segmentation (dùng burn — framework Deep Learning thuần Rust chuẩn công nghiệp, tách biệt hoàn toàn Backend tính toán với kiến trúc mạng)
+
+Dự án này dựng mạng Mini U-Net đầy đủ (Encoder -> Bottleneck -> Decoder + Skip Connection đa tỉ lệ bằng Tensor::cat), tự cài đặt Dice Loss (hàm mất mát kinh điển của bài toán phân đoạn ảnh y tế / tách nền) và train thử bài toán tách vật thể (hình vuông sáng giữa nền nhiễu) kèm chỉ số IoU.

@@ -1,0 +1,8 @@
+[package]
+name = "ppo-cartpole-burn"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+burn = { version = "0.16", features = ["ndarray", "autodiff"] }
+rand = "0.8"
